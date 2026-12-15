@@ -1,9 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import {
-    clearGoogleAnalyticsCookies,
-    disableGoogleAnalytics,
-    loadGoogleAnalytics,
-} from "../utils/analytics";
+import { applyConsent } from "../utils/consentServices";
 
 const STORAGE_KEY = "cookie-consent";
 const CONSENT_DURATION_MS = 180 * 24 * 60 * 60 * 1000; // 6 months, matches the Privacy Policy.
@@ -51,21 +47,46 @@ export function CookieConsentProvider({ children }) {
     const [consent, setConsent] = useState(null);
     const [isPromptOpen, setIsPromptOpen] = useState(false);
     const [isPromptRequested, setIsPromptRequested] = useState(false);
+    // The GA side effects wait until the stored choice has been read, otherwise the
+    // initial `null` would be treated as "no consent" and wipe cookies of an accepted visitor.
+    const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
         const storedConsent = readStoredConsent();
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setConsent(storedConsent);
         setIsPromptOpen(storedConsent === null);
+        setIsReady(true);
+    }, []);
+
+    // Keep every open tab in sync: the `storage` event only fires in the *other* tabs,
+    // so a change made here never loops back into this tab.
+    useEffect(() => {
+        const handleStorage = (event) => {
+            if (event.key !== null && event.key !== STORAGE_KEY) {
+                return;
+            }
+
+            const nextConsent = readStoredConsent();
+            setConsent(nextConsent);
+            setIsPromptOpen(nextConsent === null);
+            setIsPromptRequested(false);
+        };
+
+        window.addEventListener("storage", handleStorage);
+
+        return () => window.removeEventListener("storage", handleStorage);
     }, []);
 
     useEffect(() => {
-        if (consent === "accepted") {
-            loadGoogleAnalytics();
-        } else {
-            disableGoogleAnalytics();
+        if (!isReady) {
+            return;
         }
-    }, [consent]);
+
+        // Starts the tracking services only when accepted; otherwise stops them
+        // and removes what they stored (never chosen, rejected, revoked or expired).
+        applyConsent(consent);
+    }, [consent, isReady]);
 
     const acceptCookies = useCallback(() => {
         writeStoredConsent("accepted");
@@ -76,7 +97,6 @@ export function CookieConsentProvider({ children }) {
 
     const rejectCookies = useCallback(() => {
         writeStoredConsent("rejected");
-        clearGoogleAnalyticsCookies();
         setConsent("rejected");
         setIsPromptOpen(false);
         setIsPromptRequested(false);

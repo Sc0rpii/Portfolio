@@ -12,14 +12,14 @@ function CookieBanner() {
     const isPrivacyPage = stripLocaleFromPathname(pathname) === "/privacy-policy";
     const isPromptOpen = isPromptPending && (!isPrivacyPage || isPromptRequested);
     const dialogRef = useRef(null);
-    const acceptButtonRef = useRef(null);
 
     useEffect(() => {
         // Always reset on close: prerendered HTML may carry a stale overflow lock.
         document.body.style.overflow = isPromptOpen ? "hidden" : "";
 
         if (isPromptOpen) {
-            acceptButtonRef.current?.focus();
+            // Focus the dialog itself so neither choice is pre-focused.
+            dialogRef.current?.focus();
         }
 
         return () => {
@@ -67,7 +67,8 @@ function CookieBanner() {
                 aria-modal="true"
                 onKeyDown={handleKeyDown}
                 role="dialog"
-                className="w-full max-w-xl p-5 border shadow-2xl rounded-card border-border bg-surface sm:p-8"
+                tabIndex={-1}
+                className="w-full max-w-xl p-5 outline-none border shadow-2xl rounded-card border-border bg-surface sm:p-8"
             >
                 <h2 id="cookie-banner-title" className="text-2xl font-semibold text-primary font-display sm:text-3xl">
                     {t("cookie.title")}
@@ -96,7 +97,7 @@ function CookieBanner() {
                     </button>
                 )}
 
-                <div className="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
+                <div className="flex flex-col gap-3 mt-6 sm:flex-row sm:justify-end">
                     <button
                         type="button"
                         onClick={rejectCookies}
@@ -105,7 +106,6 @@ function CookieBanner() {
                         {t("cookie.reject")}
                     </button>
                     <button
-                        ref={acceptButtonRef}
                         type="button"
                         onClick={acceptCookies}
                         className="w-full rounded-button bg-primary px-5 py-3 font-semibold text-background font-heading transition-transform hover:-translate-y-0.5 focus-visible:outline-offset-4 sm:w-auto"
