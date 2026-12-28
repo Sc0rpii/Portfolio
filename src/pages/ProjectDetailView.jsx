@@ -73,7 +73,7 @@ function ProjectDetailView(){
                     project: project.title,
                     name: siteConfig.name,
                 }),
-                description: overview,
+                description: projectDescription,
                 inLanguage: locale,
                 isPartOf: {
                     "@id": `${siteUrl}#website`,
@@ -82,9 +82,9 @@ function ProjectDetailView(){
             {
                 "@type": "CreativeWork",
                 "@id": `${projectUrl}#project`,
-                url: projectUrl,
+                url: project.url || projectUrl,
                 name: project.title,
-                description: overview,
+                description: projectDescription,
                 image: projectImageUrl,
                 inLanguage: locale,
                 mainEntityOfPage: {
@@ -95,7 +95,6 @@ function ProjectDetailView(){
                     "@id": `${siteUrl}#person`,
                     name: siteConfig.name,
                 },
-                ...(project.url ? { sameAs: project.url } : {}),
             },
             {
                 "@type": "BreadcrumbList",

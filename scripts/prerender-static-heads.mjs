@@ -201,11 +201,17 @@ function getEnglishTranslation(key) {
     return getTranslation("en", key);
 }
 
+// Reads the optional live link from the remaining fields of one project object.
+function readProjectUrl(objectTail) {
+    const literal = objectTail.match(/\burl:\s*("(?:\\.|[^"\\])*")/)?.[1];
+    return literal ? JSON.parse(literal) : undefined;
+}
+
 function readProjectMetadata() {
     const projectsDirectory = resolve(projectRoot, "src/data/projects");
     const stringLiteral = '"(?:\\\\.|[^"\\\\])*"';
     const objectPattern = new RegExp(
-        `\\{[\\s\\S]*?\\bid:\\s*(${stringLiteral})[\\s\\S]*?\\bwidth:\\s*(\\d+)[\\s\\S]*?\\bheight:\\s*(\\d+)[\\s\\S]*?\\btitle:\\s*(${stringLiteral})[\\s\\S]*?\\bdescriptionKey:\\s*(${stringLiteral})[\\s\\S]*?\\}`,
+        `\\{[\\s\\S]*?\\bid:\\s*(${stringLiteral})[\\s\\S]*?\\bwidth:\\s*(\\d+)[\\s\\S]*?\\bheight:\\s*(\\d+)[\\s\\S]*?\\btitle:\\s*(${stringLiteral})[\\s\\S]*?\\bdescriptionKey:\\s*(${stringLiteral})([^{}]*)\\}`,
         "g",
     );
 
@@ -224,6 +230,7 @@ function readProjectMetadata() {
                 title: JSON.parse(match[4]),
                 descriptionKey: JSON.parse(match[5]),
                 description: getEnglishTranslation(JSON.parse(match[5])),
+                url: readProjectUrl(match[6]),
             }));
         });
 }
@@ -321,6 +328,7 @@ locales.forEach((locale) => {
             },
             {
                 "@type": "ProfilePage",
+                "@id": `${homeUrl}#profile`,
                 url: homeUrl,
                 name: `Mirko Freschi — ${getTranslation(locale, "hero.subtitle")}`,
                 description: homeDescription,
@@ -371,6 +379,7 @@ locales.forEach((locale) => {
             "@graph": [
                 {
                     "@type": "WebPage",
+                    "@id": `${servicesUrl}#webpage`,
                     url: servicesUrl,
                     name: servicesTitle,
                     description: servicesDescription,
@@ -380,6 +389,7 @@ locales.forEach((locale) => {
                 },
                 {
                     "@type": "ItemList",
+                    "@id": `${servicesUrl}#services`,
                     name: servicesTitle,
                     itemListElement: serviceItems.map(([name, description], index) => ({
                         "@type": "ListItem",
@@ -477,7 +487,7 @@ projects.forEach((project) => {
                     {
                         "@type": "CreativeWork",
                         "@id": `${projectUrl}#project`,
-                        url: projectUrl,
+                        url: project.url || projectUrl,
                         name: project.title,
                         description,
                         image: projectImageUrl,

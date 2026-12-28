@@ -74,7 +74,7 @@ function App() {
         "@type": "ProfilePage",
         "@id": `${homeUrl}#profile`,
         url: homeUrl,
-        name: `${siteConfig.name} — ${siteConfig.role}`,
+        name: `${siteConfig.name} — ${t("hero.subtitle")}`,
         description: homeDescription,
         inLanguage: locale,
         mainEntity: {
