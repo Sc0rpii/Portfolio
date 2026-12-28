@@ -1,5 +1,13 @@
-export const GA_MEASUREMENT_ID =
-    import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "G-ZZX7MYJ9E7";
+import { resolveMeasurementId } from "./gaEnvironment";
+
+// Null during prerendering and on any host that has no ID configured for it.
+const GA_MEASUREMENT_ID =
+    typeof window === "undefined"
+        ? null
+        : resolveMeasurementId(window.location.hostname, {
+              productionId: import.meta.env.VITE_GA_MEASUREMENT_ID,
+              testId: import.meta.env.VITE_GA_TEST_MEASUREMENT_ID,
+          });
 
 const GA_SCRIPT_ID = "ga-gtag-script";
 
@@ -26,9 +34,9 @@ function getDisableFlagName() {
     return `ga-disable-${GA_MEASUREMENT_ID}`;
 }
 
-function getGoogleAnalyticsCookieNames() {
-    return ["_ga", `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, "")}`, "_gid"];
-}
+// "_ga", "_gid" and any "_ga_<ID>". Not tied to the configured ID: a host without one
+// still has to remove the cookie left by another host or by an earlier setup.
+const GA_COOKIE_NAME = /^(_ga(_[A-Z0-9]+)?|_gid)$/;
 
 // GA reads this flag on every call and drops hits when it is true.
 // It is the primary stop mechanism: it takes effect immediately.
@@ -38,7 +46,9 @@ export function disableGoogleAnalytics() {
     }
 
     isEnabled = false;
-    window[getDisableFlagName()] = true;
+    if (GA_MEASUREMENT_ID) {
+        window[getDisableFlagName()] = true;
+    }
 
     // Removing the node does not stop a gtag.js instance that already ran;
     // it only keeps the DOM consistent with the consent state.
@@ -46,7 +56,7 @@ export function disableGoogleAnalytics() {
 }
 
 export function loadGoogleAnalytics() {
-    if (typeof window === "undefined" || isEnabled) {
+    if (typeof window === "undefined" || !GA_MEASUREMENT_ID || isEnabled) {
         return;
     }
 
@@ -89,8 +99,8 @@ function getCookieDomainCandidates(hostname) {
     return [hostname, `.${hostname}`];
 }
 
-// Deletes only the cookies GA4 creates for this measurement ID. A cookie can only
-// be removed by matching its domain and path, so each plausible domain is tried.
+// Deletes only the cookies GA4 creates. A cookie can only be removed by matching its
+// domain and path, so each plausible domain is tried.
 export function clearGoogleAnalyticsCookies() {
     if (typeof document === "undefined") {
         return;
@@ -102,7 +112,7 @@ export function clearGoogleAnalyticsCookies() {
             .map((cookie) => cookie.split("=")[0]?.trim())
             .filter(Boolean),
     );
-    const names = getGoogleAnalyticsCookieNames().filter((name) => existing.has(name));
+    const names = [...existing].filter((name) => GA_COOKIE_NAME.test(name));
 
     if (names.length === 0) {
         return;
