@@ -6,7 +6,7 @@ function CardCertification({badge, title, year, link}){
     return(
             <div className="interactive-card flex h-full flex-col items-start gap-5 border border-border bg-surface p-5 text-left rounded-card sm:flex-row sm:items-center sm:p-6">
                 <div className="w-24 shrink-0 sm:w-full sm:max-w-29">
-                    <img src={badge} alt={`${title} badge`}
+                    <img src={badge} alt={`${t(title)} badge`}
                     width="400"
                     height="400"
                     loading="lazy"
@@ -24,7 +24,7 @@ function CardCertification({badge, title, year, link}){
                     <a href={link} target="_blank" rel="noreferrer"
                     className="flex items-center gap-3 text-sm font-bold text-primary font-display transition-opacity duration-200 hover:opacity-75 sm:gap-4 sm:text-base">
                         {t("certification.verify")}
-                        <img src={linkIcon} alt="link Icon" />
+                        <img src={linkIcon} alt="" />
                     </a>
                 </div>
             </div>
