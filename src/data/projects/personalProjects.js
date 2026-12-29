@@ -11,7 +11,7 @@ export const personalProjects = [
         kind: "personal",
         descriptionKey: "projects.anticaBraceria.description",
         overviewKey: "projects.anticaBraceria.overview",
-        url: "https://sc0rpii.github.io/AnticaBrace/",
+        url: "https://anticabrace.mirkofreschi.com/",
     },
     {
         id: "aurastudio",
@@ -22,6 +22,6 @@ export const personalProjects = [
         kind: "personal",
         descriptionKey: "projects.aurastudio.description",
         overviewKey: "projects.aurastudio.overview",
-        url: "https://sc0rpii.github.io/hairstyle/",
+        url: "https://aurastudio.mirkofreschi.com/",
     }
 ];

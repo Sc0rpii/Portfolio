@@ -41,3 +41,6 @@ lerna-debug.log*
 ._*
 Thumbs.db
 Desktop.ini
+
+# Internal documentation
+docs/

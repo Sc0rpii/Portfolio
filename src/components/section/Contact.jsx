@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import facebook from "../../assets/social/facebook.svg"
 import instagram from "../../assets/social/instagram.svg"
 import tiktok from "../../assets/social/tiktok.svg"
+import email from "../../assets/icon/Email.svg"
 
 function Contact(){
     const {t} = useTranslation();
@@ -34,6 +35,11 @@ function Contact(){
                 className="p-2.5 rounded-full bg-primary transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
                 href="https://www.facebook.com/mirkofreschi.dev">
                     <img src={facebook} alt="Facebook" />
+                </a>
+                <a
+                className="p-2.5 rounded-full bg-primary transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
+                href="mailto:mirkofreschi.dev@gmail.com">
+                    <img src={email} alt="email" />
                 </a>
             </div>
         </div>

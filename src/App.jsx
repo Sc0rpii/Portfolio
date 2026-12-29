@@ -205,7 +205,9 @@ function App() {
           {t("reviews.section")}
         </h2>
         <div className="flex flex-row gap-5 px-2 py-5 overflow-x-auto overscroll-x-contain touch-pan-x snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden mt-3">
-          {reviewsData.map((reviews) => (
+          {reviewsData
+          .toReversed()
+          .map((reviews) => (
             <CardReviews 
               key={reviews.id}
               {...reviews}

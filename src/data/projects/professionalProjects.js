@@ -10,6 +10,6 @@ export const professionalProjects = [
         kind: "professional",
         descriptionKey: "projects.petSittingAle.description",
         overviewKey: "projects.petSittingAle.overview",
-        url: "https://sc0rpii.github.io/PetsittingAle/",
+        url: "https://petsittingale.mirkofreschi.com/",
     }
 ];
