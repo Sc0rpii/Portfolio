@@ -6,7 +6,7 @@ import { getLocaleFromPathname, localizePath, stripLocaleFromPathname } from "..
 
 function CookieBanner() {
     const { t } = useTranslation();
-    const { isPromptOpen: isPromptPending, isPromptRequested, acceptCookies, rejectCookies, dismissPrompt } = useCookieConsent();
+    const { isPromptOpen: isPromptPending, isPromptRequested, saveError, areTabsNotified, acceptCookies, rejectCookies, closeAfterSaveError, dismissPrompt } = useCookieConsent();
     const { pathname } = useLocation();
     // On the policy page the banner stays hidden (no tracking until consent) unless explicitly reopened.
     const isPrivacyPage = stripLocaleFromPathname(pathname) === "/privacy-policy";
@@ -95,6 +95,26 @@ function CookieBanner() {
                     >
                         {t("cookie.close")}
                     </button>
+                )}
+
+                {saveError && (
+                    <div role="alert" className="mt-4">
+                        <p className="text-sm font-semibold leading-6 text-heading font-body sm:text-base">
+                            {t(`cookie.${saveError}`)}
+                        </p>
+                        {saveError !== "saveError" && (
+                            <p className="mt-2 text-sm leading-6 font-body sm:text-base">
+                                {t(areTabsNotified ? "cookie.otherTabsNotified" : "cookie.closeOtherTabs")}
+                            </p>
+                        )}
+                        <button
+                            type="button"
+                            onClick={closeAfterSaveError}
+                            className="mt-2 text-sm underline transition-colors font-display underline-offset-4 hover:text-primary"
+                        >
+                            {t("cookie.continueWithout")}
+                        </button>
+                    </div>
                 )}
 
                 <div className="flex flex-col gap-3 mt-6 sm:flex-row sm:justify-end">

@@ -234,12 +234,18 @@
 
     "cookie": {
         "title": "Utilizziamo i Cookie",
-        "body": "Questo sito utilizza esclusivamente cookie tecnici e cookie analitici anonimizzati per raccogliere statistiche aggregate sul traffico. Non viene effettuata alcuna profilazione a scopo pubblicitario.",
+        "body": "Questo sito utilizza memorizzazioni tecniche e, solo con il tuo consenso, i cookie di Google Analytics 4 con identificativi pseudonimi, per ricavare statistiche aggregate sul traffico. I dati non vengono usati per profilazione pubblicitaria.",
         "privacy": "Leggi la ",
         "button": "Accetta",
         "reject": "Rifiuta",
         "manage": "Gestisci preferenze cookie",
-        "close": "Chiudi e continua a leggere"
+        "close": "Chiudi e continua a leggere",
+        "saveError": "Non è stato possibile salvare la tua scelta: le statistiche restano disattivate. Controlla che il browser consenta di salvare i dati del sito, ricarica la pagina e riprova.",
+        "rejectNotSaved": "Non è stato possibile salvare il tuo rifiuto. Non risulta più alcun consenso salvato e le statistiche sono disattivate. In seguito potremmo chiedertelo di nuovo.",
+        "rejectNotRemoved": "Il tuo rifiuto non è stato memorizzato e non è stato possibile rimuovere il consenso precedente. Le statistiche sono disattivate in questa scheda, ma dopo una ricarica il browser potrebbe riutilizzare il vecchio consenso. Per evitarlo, apri le impostazioni privacy del browser, cerca i dati dei siti (in Safari: Privacy > Gestisci dati siti web) ed elimina quelli di mirkofreschi.com.",
+        "continueWithout": "Continua senza statistiche",
+        "otherTabsNotified": "La revoca è stata comunicata alle altre schede di questo sito aperte nel browser.",
+        "closeOtherTabs": "Non è stato possibile avvisare le altre schede: chiudi quelle di questo sito ancora aperte."
     },
 
     "seo": {
@@ -251,7 +257,7 @@
     "privacy": {
         "title": "Privacy & Cookie Policy",
         "lastUpdated": "Ultimo aggiornamento",
-        "date": "1 Settembre 2026",
+        "date": "30 Dicembre 2026",
         "intro1": "Questo sito web rappresenta il mio portfolio professionale personale. Non costituisce un'attività d'impresa, non vende servizi o prodotti e non raccoglie dati personali a fini commerciali.",
         "intro2": "In questa pagina ti spiego in modo trasparente come vengono gestiti i pochissimi dati generati dalla tua navigazione, nel rispetto del Regolamento UE 2016/679 (GDPR) e delle principali normative globali sulla privacy.",
         "owner": {
@@ -265,15 +271,15 @@
         "analytics": {
         "title": "Tipologia di Dati Raccolti e Google Analytics",
         "desc1": "Per capire quante persone visitano il mio portfolio e quali progetti riscuotono maggiore interesse, utilizzo il servizio statistico",
-        "desc2": "fornito da Google Ireland Limited.",
-        "desc3": "Per garantire la massima tutela della tua riservatezza, lo strumento è stato configurato con restrizioni severissime:",
-        "ip": "Anonimizzazione degli IP:",
-        "ipDesc": "Google Analytics 4 maschera e rende anonimo il tuo indirizzo IP a livello di rete prima di salvare qualsiasi dato. È impossibile per me o per Google risalire alla tua identità o posizione esatta.",
-        "sharing": "Nessuna condivisione dei dati:",
-        "sharingDesc": "Ho disattivato qualsiasi condivisione dei dati verso altri servizi Google, funzioni pubblicitarie (Google Signals) o profilazione commerciale.",
+        "desc2": "fornito da Google Ireland Limited. Il tag di Google Analytics 4 viene caricato e gestito tramite Google Tag Manager e parte solo dopo il tuo consenso. Gli eventi statistici sono raccolti da Google Analytics 4.",
+        "desc3": "Google Analytics 4 associa le visite a identificativi pseudonimi, che io consulto sotto forma di statistiche aggregate. In particolare:",
+        "ip": "Indirizzi IP:",
+        "ipDesc": "Secondo la documentazione di Google, Google Analytics 4 non registra né memorizza gli indirizzi IP: li usa per ricavare una posizione approssimativa e per servizi di base, come il rilevamento dello spam, poi li scarta.",
+        "sharing": "Condivisione dei dati:",
+        "sharingDesc": "Nell'account Google Analytics le quattro opzioni di condivisione dei dati (prodotti e servizi Google, contributi alla generazione di modelli e insight sull'attività, assistenza tecnica, consigli per la tua attività) sono disattivate e Google Signals non è attivo. La proprietà Analytics è però collegata a Google Search Console: il collegamento permette di mettere in relazione dati tra i due servizi Google.",
         "forms": "Nessun Form di Contatto:",
         "formsDesc": "Sul sito non sono presenti moduli di inserimento dati. Gli unici canali di contatto sono i link diretti ai miei profili social o alla mia email.",
-        "conclusion": "I dati raccolti sono esclusivamente metriche (es. numero di visualizzazione della pagina, tempo speso sul portfolio)."
+        "conclusion": "I dati riguardano l'uso del sito (es. pagine visualizzate, tempo trascorso sul portfolio, informazioni generali su browser e dispositivo). Dopo il tuo consenso, Google Analytics 4 registra in particolare: le pagine visualizzate, anche quando passi da una pagina all'altra senza ricaricare il sito; i clic sui link in uscita verso altri siti, rilevati automaticamente, con l'indirizzo di destinazione; i clic sui link email (evento \"contact_email_click\"), per i quali oltre ai dati comuni agli eventi, come l'indirizzo della pagina, viene aggiunta solo la posizione del link (\"contact\", \"footer\", \"privacy\" o \"other\"), mai l'indirizzo email né il collegamento \"mailto:\"; lo scorrimento di una pagina fino al 90% (evento \"scroll\"). Un clic su un link email non significa che un messaggio sia stato inviato."
         },
         "consent": {
         "title": "Base Giuridica del Trattamento e Consenso",
@@ -283,13 +289,13 @@
         },
         "cookies": {
         "title": "Dettaglio dei Cookie Utilizzati",
-        "desc": "Questo sito utilizza solo le seguenti categorie di cookie:",
+        "desc": "Questo sito utilizza solo le seguenti categorie di cookie e di memorizzazione nel browser:",
         "technical": "Cookie Tecnici (necessari):",
-        "technicalDesc": "Un cookie di prima parte generato dal sito per memorizzare la tua scelta sul banner (se hai accettato o rifiutato i cookie statistici). Non richiede consenso, non traccia la tua identità e scade dopo 6 mesi. Un secondo cookie di prima parte (\"lang\") viene impostato solo se apri un link che forza la lingua (/eng o /it?lang=it); scade dopo 1 giorno.",
-        "statistical": "Cookie Statistici (Di Terza Parte):",
-        "statisticalDesc": "Rilasciati da Google Analytics solo previo consenso",
-        "gaDesc": "Identifica le visite in modo anonimo (Durata: 14 mesi).",
-        "gaStarDesc": "Mantiene lo stato della sessione anonima (Durata: 14 mesi)."
+        "technicalDesc": "La tua scelta sul banner (accettazione o rifiuto dei cookie statistici) viene memorizzata nell'archiviazione locale del browser (localStorage), non in un cookie, ed è considerata valida per 180 giorni. Solo se il browser non consente di salvare lì un rifiuto, il sito lo memorizza in un cookie tecnico di prima parte (\"cookie-consent-rejected\"), con scadenza di 180 giorni (il browser può ridurla), eliminato quando accetti di nuovo. Queste memorizzazioni non richiedono consenso e non servono a identificarti. Se il browser blocca ogni forma di memorizzazione, il rifiuto vale nella scheda in cui lo esprimi e viene comunicato alle altre schede aperte del sito, se il browser lo consente, ma può non sopravvivere a una ricarica: in quel caso un consenso precedente potrebbe essere riutilizzato. Per evitarlo, elimina i dati di questo sito dalle impostazioni del browser. Il cookie di prima parte \"lang\" viene impostato solo se apri un link che forza la lingua (/eng o /it?lang=it); scade dopo 1 giorno.",
+        "statistical": "Cookie Statistici (di prima parte):",
+        "statisticalDesc": "Impostati sul dominio di questo sito da Google Analytics, solo previo consenso. Le durate indicate sono quelle configurate: il browser può eliminarli prima.",
+        "gaDesc": "Distingue i visitatori tramite un identificativo pseudonimo (durata configurata: 30 giorni dalla creazione, senza rinnovo).",
+        "gaStarDesc": "Mantiene lo stato della sessione (durata configurata: 30 giorni dalla creazione, senza rinnovo)."
         },
         "rights": {
         "title": "Diritti dell'Utente",

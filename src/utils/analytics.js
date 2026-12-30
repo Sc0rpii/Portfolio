@@ -1,79 +1,142 @@
+import { CONSENT_STORAGE_KEY, hasRejectionCookie, isValidAcceptance } from "./consentStorage";
+
+// GA4 is delivered through Google Tag Manager. The measurement ID is configured
+// inside the container; the code needs it only for the opt-out flag and cookies.
 export const GA_MEASUREMENT_ID =
     import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "G-ZZX7MYJ9E7";
 
-const GA_SCRIPT_ID = "ga-gtag-script";
+export const GTM_CONTAINER_ID =
+    import.meta.env.VITE_GTM_ID?.trim() || "GTM-KNSJ2TG5";
 
-// 30 days, in seconds. The cookie is not renewed on every visit (cookie_update: false),
-// so a returning visitor after 30 days is counted as a new user.
-const GA_COOKIE_EXPIRES_SECONDS = 30 * 24 * 60 * 60;
-const GA_CONFIG = {
-    cookie_expires: GA_COOKIE_EXPIRES_SECONDS,
-    cookie_update: false,
-};
+const GTM_SCRIPT_ID = "gtm-script";
+
+// GTM is loaded on the production site only: localhost and preview deployments
+// never request it.
+const TRACKING_HOSTNAMES = ["mirkofreschi.com", "www.mirkofreschi.com"];
+
+// Added to the page on revocation: the Google libraries already in memory cannot
+// be unloaded, so their requests are blocked until the reload removes them.
+const REVOCATION_POLICY =
+    "connect-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; frame-src 'self'; worker-src 'self'";
 
 // GA4 writes its cookies on the registrable domain ("cookie_domain: auto"), so a visit
 // on www.mirkofreschi.com creates them on .mirkofreschi.com. This is the only
 // parent domain the project controls and is the one cleared explicitly.
 const COOKIE_ROOT_DOMAIN = "mirkofreschi.com";
 
-// Whether gtag.js was already bootstrapped in this page lifetime, and whether
-// GA is currently allowed to send hits. Running code cannot be unloaded, so the
-// instance is reused instead of being injected a second time.
-let isInitialised = false;
+// Whether gtm.js was injected in this page lifetime, whether the revocation block
+// is in place, whether tracking is currently allowed, and the last path reported
+// as a page view.
+let isLoaded = false;
+let isBlocked = false;
 let isEnabled = false;
+let lastTrackedPath = null;
 
-function getDisableFlagName() {
-    return `ga-disable-${GA_MEASUREMENT_ID}`;
+function setDisableFlag(value) {
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = value;
 }
 
 function getGoogleAnalyticsCookieNames() {
     return ["_ga", `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, "")}`, "_gid"];
 }
 
-// GA reads this flag on every call and drops hits when it is true.
-// It is the primary stop mechanism: it takes effect immediately.
-export function disableGoogleAnalytics() {
-    if (typeof window === "undefined") {
+// Consent Mode commands read the arguments object, not an array.
+function gtag() {
+    window.dataLayer.push(arguments);
+}
+
+// Reports the current route once. A no-op without consent, so nothing is queued
+// for later; query or hash changes on the same path are not new page views.
+export function trackPageView() {
+    if (typeof window === "undefined" || !isEnabled) {
         return;
     }
 
-    isEnabled = false;
-    window[getDisableFlagName()] = true;
+    const { pathname, href } = window.location;
 
-    // Removing the node does not stop a gtag.js instance that already ran;
-    // it only keeps the DOM consistent with the consent state.
-    document.getElementById(GA_SCRIPT_ID)?.remove();
+    if (pathname === lastTrackedPath) {
+        return;
+    }
+
+    lastTrackedPath = pathname;
+    const location = new URL(href);
+    location.hash = "";
+    location.searchParams.delete("lang");
+
+    window.dataLayer.push({
+        event: "mf_page_view",
+        page_location: location.href,
+        page_title: document.title,
+    });
 }
 
-export function loadGoogleAnalytics() {
-    if (typeof window === "undefined" || isEnabled) {
+// The revocation block cannot be lifted: only a new page can track again.
+export function isTrackingBlocked() {
+    return isBlocked;
+}
+
+export function loadTagManager() {
+    if (typeof window === "undefined" || !TRACKING_HOSTNAMES.includes(window.location.hostname)) {
+        return;
+    }
+
+    if (isEnabled || isBlocked) {
         return;
     }
 
     isEnabled = true;
-    window[getDisableFlagName()] = false;
-
+    setDisableFlag(false);
     window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function gtag() {
-        window.dataLayer.push(arguments);
-    };
 
-    if (isInitialised) {
-        // Re-acceptance in the same session: the gtag.js instance is still alive,
-        // so a new config call produces the page_view for the current page.
-        window.gtag("config", GA_MEASUREMENT_ID, GA_CONFIG);
-        return;
+    if (!isLoaded) {
+        isLoaded = true;
+
+        gtag("consent", "default", {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+        });
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+
+        const script = document.createElement("script");
+        script.id = GTM_SCRIPT_ID;
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_CONTAINER_ID)}`;
+        document.head.appendChild(script);
     }
 
-    isInitialised = true;
-    window.gtag("js", new Date());
-    window.gtag("config", GA_MEASUREMENT_ID, GA_CONFIG);
+    trackPageView();
+}
 
-    const script = document.createElement("script");
-    script.id = GA_SCRIPT_ID;
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
-    document.head.appendChild(script);
+// True only if a reload is known not to find a valid acceptance: a rejection
+// cookie prevails, or storage can be read and holds none. A failed read confirms
+// nothing, while unreadable content is not a valid acceptance.
+function isAcceptanceConfirmedGone() {
+    if (hasRejectionCookie()) {
+        return true;
+    }
+
+    let stored;
+
+    try {
+        stored = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    } catch {
+        return false;
+    }
+
+    try {
+        return !isValidAcceptance(JSON.parse(stored));
+    } catch {
+        return true;
+    }
+}
+
+function blockGoogleRequests() {
+    const policy = document.createElement("meta");
+    policy.httpEquiv = "Content-Security-Policy";
+    policy.content = REVOCATION_POLICY;
+    document.head.appendChild(policy);
 }
 
 // Domain attributes under which the GA cookies may have been created.
@@ -123,9 +186,37 @@ export function clearGoogleAnalyticsCookies() {
 // after consent, disable() must stop collection and remove what the service stored.
 export const googleAnalyticsService = {
     id: "ga4",
-    enable: loadGoogleAnalytics,
-    disable() {
-        disableGoogleAnalytics();
+    enable: loadTagManager,
+    needsReload: isTrackingBlocked,
+    disable({ canReload = true } = {}) {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        isEnabled = false;
+        lastTrackedPath = null;
+        setDisableFlag(true);
+
+        if (isLoaded) {
+            blockGoogleRequests();
+            isBlocked = true;
+            // Sent after the block: a loaded tag may react to a denied state
+            // with cookieless requests.
+            gtag("consent", "update", {
+                analytics_storage: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied",
+            });
+        }
+
         clearGoogleAnalyticsCookies();
+
+        // Reloading drops the container from memory. Skipped if the caller has to
+        // keep the page, or unless storage confirms that the reload cannot start
+        // tracking again.
+        if (canReload && isLoaded && isAcceptanceConfirmedGone()) {
+            window.location.reload();
+        }
     },
 };
