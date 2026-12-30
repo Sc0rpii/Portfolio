@@ -15,10 +15,11 @@ import {
 import { servicesData } from "../data/servicesData";
 import { detailsData } from "../data/detailsData";
 import { engagementData } from "../data/engagementData";
-import { moreProjects } from "../data/projects";
+import { allProjects, moreProjects } from "../data/projects";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { getLocaleFromPathname, localizePath } from "../utils/locale";
+import { buildServicesStructuredData } from "../utils/pageStructuredData";
 
 function Services(){
     const {t} = useTranslation();
@@ -30,67 +31,21 @@ function Services(){
     const homeUrl = getAbsoluteSiteUrl(localizePath("/", locale));
     const servicesDescription =
         t("service.description");
-    const servicesStructuredData = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": `${servicesUrl}#webpage`,
-                url: servicesUrl,
-                name: t("seo.servicesTitle"),
-                description: servicesDescription,
-                inLanguage: locale,
-                isPartOf: {
-                    "@id": `${siteUrl}#website`,
-                },
-                about: {
-                    "@id": `${siteUrl}#person`,
-                },
-            },
-            {
-                "@type": "ItemList",
-                "@id": `${servicesUrl}#services`,
-                name: t("seo.servicesTitle"),
-                itemListElement: servicesData.map((service, index) => ({
-                    "@type": "ListItem",
-                    position: index + 1,
-                    item: {
-                        "@type": "Service",
-                        name: t(service.title),
-                        description: t(service.description),
-                        url: `${servicesUrl}#services`,
-                        areaServed: [
-                            { "@type": "City", name: "Palermo" },
-                            { "@type": "Country", name: "Italy" },
-                            "Worldwide",
-                        ],
-                        provider: {
-                            "@type": "Person",
-                            "@id": `${siteUrl}#person`,
-                            name: siteConfig.name,
-                        },
-                    },
-                })),
-            },
-            {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Home",
-                        item: homeUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: t("service.section"),
-                        item: servicesUrl,
-                    },
-                ],
-            },
-        ],
-    };
+    const servicesStructuredData = buildServicesStructuredData({
+        locale,
+        siteUrl,
+        homeUrl,
+        homeLabel: "Home",
+        servicesUrl,
+        pageTitle: t("seo.servicesTitle"),
+        description: servicesDescription,
+        sectionLabel: t("service.section"),
+        providerName: siteConfig.name,
+        services: servicesData.map((service) => ({
+            name: t(service.title),
+            description: t(service.description),
+        })),
+    });
 
     return(
         <>
@@ -123,6 +78,26 @@ function Services(){
                                 <CardServices 
                                 key={service.id}
                                 {...service}
+                                />
+                            ))}
+                        </div>
+                    </section>
+
+                    <section id="projects"
+                    data-reveal
+                    className="flex flex-col items-center justify-center gap-6 px-5 text-center"
+                    >
+                        <p className="text-sm font-body text-heading">
+                            {t("service.projectsSection")}
+                        </p>
+                        <h2 className="text-3xl font-bold font-display text-heading sm:text-4xl lg:text-5xl">
+                            {t("service.projectsTitle")}
+                        </h2>
+                        <div className="grid w-full max-w-6xl grid-cols-1 gap-5 text-left md:grid-cols-2 lg:grid-cols-3">
+                            {allProjects.map((project) => (
+                                <CardPortfolio
+                                key={project.id}
+                                {...project}
                                 />
                             ))}
                         </div>
@@ -204,6 +179,9 @@ function Services(){
                                 />
                             ))}
                         </div>
+                        <p className="max-w-3xl text-sm leading-6 font-body sm:text-base">
+                            {t("engagment.start")}
+                        </p>
                     </section>
 
                     <section id="contact"

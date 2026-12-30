@@ -12,7 +12,13 @@ function Contact(){
                 {t("contact.title")}
             </h2>
             <p className="max-w-2xl text-sm leading-6 font-body text-body sm:text-base">
-                {t("contact.subtitle")}
+                {t("contact.emailPrompt")}{" "}
+                <a
+                className="break-all font-bold text-primary underline"
+                href="mailto:mirkofreschi.dev@gmail.com">
+                    mirkofreschi.dev@gmail.com
+                </a>{" "}
+                {t("contact.emailFollowUp")}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
                 <a

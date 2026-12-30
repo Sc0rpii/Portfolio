@@ -4,6 +4,10 @@ import { Link, useLocation } from "react-router-dom";
 import { useCookieConsent } from "../../hooks/useCookieConsent";
 import { getLocaleFromPathname, localizePath, stripLocaleFromPathname } from "../../utils/locale";
 
+// Accept and reject look the same, so neither choice is favoured.
+const CHOICE_BUTTON =
+    "w-full rounded-button border border-primary px-5 py-3 font-semibold text-heading font-heading transition-colors hover:bg-primary hover:text-background focus-visible:outline-offset-4 sm:w-40";
+
 function CookieBanner() {
     const { t } = useTranslation();
     const { isPromptOpen: isPromptPending, isPromptRequested, saveError, areTabsNotified, acceptCookies, rejectCookies, closeAfterSaveError, dismissPrompt } = useCookieConsent();
@@ -121,14 +125,14 @@ function CookieBanner() {
                     <button
                         type="button"
                         onClick={rejectCookies}
-                        className="w-full rounded-button border border-border px-5 py-3 font-semibold text-heading font-heading transition-colors hover:border-primary focus-visible:outline-offset-4 sm:w-auto"
+                        className={CHOICE_BUTTON}
                     >
                         {t("cookie.reject")}
                     </button>
                     <button
                         type="button"
                         onClick={acceptCookies}
-                        className="w-full rounded-button bg-primary px-5 py-3 font-semibold text-background font-heading transition-transform hover:-translate-y-0.5 focus-visible:outline-offset-4 sm:w-auto"
+                        className={CHOICE_BUTTON}
                     >
                         {t("cookie.button")}
                     </button>

@@ -1,11 +1,5 @@
 export const reviewsData = [
-    {
-        id: 0,
-        vote: 5,
-        description: "reviews.petSittingAle.description",
-        work: "reviews.petSittingAle.work",
-        projectId: "pet-sitting-ale"
-    },
+    // id 0 is on hold: see on-hold/petSittingAleReview.json
     {
         id: 1,
         vote: 4.7,

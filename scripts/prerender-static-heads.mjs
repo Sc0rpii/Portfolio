@@ -8,6 +8,11 @@ import {
 import { dirname, resolve } from "node:path";
 import process from "node:process";
 import { loadEnv } from "vite";
+import {
+    buildHomeStructuredData,
+    buildServicesStructuredData,
+} from "../src/utils/pageStructuredData.js";
+import { buildProjectStructuredData } from "../src/utils/projectStructuredData.js";
 
 const projectRoot = process.cwd();
 const mode = process.env.NODE_ENV || "production";
@@ -224,6 +229,8 @@ function readProjectMetadata() {
                 title: JSON.parse(match[4]),
                 descriptionKey: JSON.parse(match[5]),
                 description: getEnglishTranslation(JSON.parse(match[5])),
+                url: match[0].match(/\burl:\s*"([^"]*)"/)?.[1],
+                inReview: /\binReview:\s*true\b/.test(match[0]),
             }));
         });
 }
@@ -248,8 +255,6 @@ if (!siteUrl) {
 
 const indexPath = resolve(projectRoot, "dist/index.html");
 const baseHtml = readFileSync(indexPath, "utf8");
-const personId = `${siteUrl}#person`;
-const websiteId = `${siteUrl}#website`;
 const socialProfiles = [
     "https://www.instagram.com/mirkofreschi.dev/",
     "https://www.tiktok.com/@mirkofreschi.dev",
@@ -283,53 +288,16 @@ locales.forEach((locale) => {
     const homeUrl = getLocalizedUrl("", locale);
     const homeDescription = getTranslation(locale, "seo.homeDescription");
     const homeTitle = getTranslation(locale, "seo.homeTitle");
-    const homeStructuredData = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Person",
-                "@id": personId,
-                name: "Mirko Freschi",
-                url: siteUrl,
-                jobTitle: "Web & iOS Developer",
-                description: homeDescription,
-                sameAs: socialProfiles,
-                address: {
-                    "@type": "PostalAddress",
-                    addressLocality: "Palermo",
-                    addressRegion: "Sicilia",
-                    addressCountry: "IT",
-                },
-                knowsAbout: [
-                    "Web Development",
-                    "iOS Development",
-                    "React",
-                    "Tailwind CSS",
-                    "Swift",
-                    "SwiftUI",
-                    "UI/UX Design",
-                ],
-            },
-            {
-                "@type": "WebSite",
-                "@id": websiteId,
-                url: homeUrl,
-                name: "Mirko Freschi",
-                description: homeDescription,
-                inLanguage: locale,
-                author: { "@id": personId },
-            },
-            {
-                "@type": "ProfilePage",
-                url: homeUrl,
-                name: `Mirko Freschi — ${getTranslation(locale, "hero.subtitle")}`,
-                description: homeDescription,
-                inLanguage: locale,
-                mainEntity: { "@id": personId },
-                isPartOf: { "@id": websiteId },
-            },
-        ],
-    };
+    const homeStructuredData = buildHomeStructuredData({
+        locale,
+        siteUrl,
+        homeUrl,
+        name: "Mirko Freschi",
+        role: "Web & iOS Developer",
+        localizedRole: getTranslation(locale, "hero.subtitle"),
+        description: homeDescription,
+        socialProfiles,
+    });
     const homeHtml = setPageMetadata(baseHtml, {
         title: homeTitle,
         description: homeDescription,
@@ -366,61 +334,18 @@ locales.forEach((locale) => {
         canonicalUrl: servicesUrl,
         lang: locale,
         alternates: getAlternates("services"),
-        structuredData: {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "WebPage",
-                    url: servicesUrl,
-                    name: servicesTitle,
-                    description: servicesDescription,
-                    inLanguage: locale,
-                    isPartOf: { "@id": websiteId },
-                    about: { "@id": personId },
-                },
-                {
-                    "@type": "ItemList",
-                    name: servicesTitle,
-                    itemListElement: serviceItems.map(([name, description], index) => ({
-                        "@type": "ListItem",
-                        position: index + 1,
-                        item: {
-                            "@type": "Service",
-                            name,
-                            description,
-                            url: `${servicesUrl}#services`,
-                            areaServed: [
-                                { "@type": "City", name: "Palermo" },
-                                { "@type": "Country", name: "Italy" },
-                                "Worldwide",
-                            ],
-                            provider: {
-                                "@type": "Person",
-                                "@id": personId,
-                                name: "Mirko Freschi",
-                            },
-                        },
-                    })),
-                },
-                {
-                    "@type": "BreadcrumbList",
-                    itemListElement: [
-                        {
-                            "@type": "ListItem",
-                            position: 1,
-                            name: "Home",
-                            item: homeUrl,
-                        },
-                        {
-                            "@type": "ListItem",
-                            position: 2,
-                            name: getTranslation(locale, "service.section"),
-                            item: servicesUrl,
-                        },
-                    ],
-                },
-            ],
-        },
+        structuredData: buildServicesStructuredData({
+            locale,
+            siteUrl,
+            homeUrl,
+            homeLabel: "Home",
+            servicesUrl,
+            pageTitle: servicesTitle,
+            description: servicesDescription,
+            sectionLabel: getTranslation(locale, "service.section"),
+            providerName: "Mirko Freschi",
+            services: serviceItems.map(([name, description]) => ({ name, description })),
+        }),
     });
     writeRouteHtml(getLocalizedRoutePath("services", locale), servicesHtml);
 });
@@ -462,52 +387,18 @@ projects.forEach((project) => {
             imageAlt: projectImageAlt,
             lang: locale,
             alternates: getAlternates(routePath),
-            structuredData: {
-                "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "WebPage",
-                        "@id": `${projectUrl}#webpage`,
-                        url: projectUrl,
-                        name: title,
-                        description,
-                        inLanguage: locale,
-                        isPartOf: { "@id": websiteId },
-                    },
-                    {
-                        "@type": "CreativeWork",
-                        "@id": `${projectUrl}#project`,
-                        url: projectUrl,
-                        name: project.title,
-                        description,
-                        image: projectImageUrl,
-                        inLanguage: locale,
-                        mainEntityOfPage: { "@id": `${projectUrl}#webpage` },
-                        creator: {
-                            "@type": "Person",
-                            "@id": personId,
-                            name: "Mirko Freschi",
-                        },
-                    },
-                    {
-                        "@type": "BreadcrumbList",
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: homeUrl,
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: project.title,
-                                item: projectUrl,
-                            },
-                        ],
-                    },
-                ],
-            },
+            structuredData: buildProjectStructuredData({
+                locale,
+                siteUrl,
+                homeUrl,
+                homeLabel: getTranslation(locale, "projectDetail.home"),
+                projectUrl,
+                pageTitle: title,
+                title: project.title,
+                description,
+                imageUrl: projectImageUrl,
+                liveUrl: project.inReview ? undefined : project.url,
+            }),
         });
         writeRouteHtml(getLocalizedRoutePath(routePath, locale), projectHtml);
     });

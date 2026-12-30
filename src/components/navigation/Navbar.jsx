@@ -161,7 +161,7 @@ const { t } = useTranslation();
 
     return(
         <nav
-            aria-label="Navigazione principale"
+            aria-label={t("navbar.mainNav")}
             className="relative z-50 flex w-full max-w-7xl items-center justify-between gap-5 px-5 py-5 mx-auto text-heading sm:px-8 lg:py-6.5"
         >
             <div id="brand">
@@ -189,7 +189,7 @@ const { t } = useTranslation();
 
             <button
                 type="button"
-                aria-label={isMenuOpen ? 'Chiudi menu' : 'Apri menu'}
+                aria-label={t(isMenuOpen ? 'navbar.closeMenu' : 'navbar.openMenu')}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setIsMenuOpen((isOpen) => !isOpen)}

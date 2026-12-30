@@ -7,6 +7,9 @@
         "cta": "Back to home"
     },
     "navbar": {
+        "mainNav": "Main navigation",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
         "about": "About",
         "portfolio": "Portfolio",
         "services": "Services",
@@ -15,11 +18,13 @@
     },
 
     "hero": {
+        "iconWeb": "Web development",
+        "iconIos": "iOS development",
         "title": "Hi, I'm Mirko Freschi",
         "subtitle": "Web & iOS Developer",
-        "description1": "I design and build clean, reliable digital products with a strong focus on usability, performance, and long-term maintainability.",
-        "description2": "I'm a freelance developer with experience building web interfaces and iOS applications.",
-        "description3": "I focus on clarity, structure, and scalable solutions — whether working with agencies or private clients. I value clean code, thoughtful design decisions, and clear communication throughout every project.",
+        "description1": "I build landing pages and business websites for small and local businesses and for professionals, and redesign outdated or unclear websites.",
+        "description2": "I'm a freelance developer based in Palermo, also working remotely. I develop iOS interfaces and apps in SwiftUI too.",
+        "description3": "I communicate clearly and write code that is easy to maintain.",
         "ButtonView": "View Portfolio",
         "ButtonContact": "Contact Me"
     },
@@ -46,26 +51,31 @@
     },
 
     "portfolio": {
-        "title": "Selected Production-Ready Work",
-        "subtitle": "A curated selection of projects focused on usability, performance, and professional presentation."
+        "cardAlt": "Preview of {{project}}",
+        "title": "Projects I’ve Built",
+        "subtitle": "The Pet Sitting Ale website, developed for a client, is being revised before publication. Demo concepts are shown separately, in the Exploration section."
     },
 
     "projects": {
         "petSittingAle": {
-            "description": "A modern landing page for a pet-sitting business focused on one goal: turning visitors into customers.",
-            "overview": "PetsittingAle is a website developed for a pet sitter with the aim of offering a modern, professional online presence geared towards converting visitors into new customers. The project was designed with a focus on user experience, loading speed, and usability on any device.\n\nThe landing page clearly presents the services offered, a photo gallery, a section dedicated to customer reviews, FAQs, and a final call-to-action that allows you to quickly contact the pet sitter via a dedicated form.\n\nTechnically, the project was developed using HTML5, Tailwind CSS, JavaScript, and PHP, with a focus on good development practices. The contact system uses PHPMailer for secure email sending via SMTP, avoiding the use of PHP's mail() function and ensuring greater reliability in message delivery.\n\nTo make the site easily manageable over time, a MariaDB-based review system has also been designed, allowing customers to submit a review via a dedicated form. Each review is initially saved as pending approval and can be moderated through an authentication-protected administrative area, from which you can approve, reject, or block content before posting to the site.\n\nSeveral security-related best practices were adopted during development, including client-side and server-side data validation, use of prepared queries (PDOs) to prevent SQL Injection, secure password management via hashing, credential protection using environment variables, and a framework designed to be easily extendable with new features.\n\nThis project represents an important step in my journey towards full-stack development, allowing me to integrate a modern frontend with a real backend and a database."
+            "description": "Website for a client offering pet sitting in Palermo: services, gallery, reviews and requests via WhatsApp. Under revision before publication.",
+            "overview": "Website developed for a client who runs a pet-sitting service in Palermo, designed to showcase the services and make it easier to contact the pet sitter. It includes a photo gallery, a reviews section and a request form: the form prepares a WhatsApp message that the visitor has to send, and bookings are not handled by a backend. Built with HTML, Tailwind CSS, JavaScript, PHP and MariaDB. The project is being revised ahead of its final publication.\n\nThe request form collects information about the pet, the service and the dates and organises it in the WhatsApp message that the visitor sends. Reviews left on the site appear only after approval from a private admin area, which keeps control over what gets published."
         },
         "anticaBraceria": {
             "description": "A landing page concept for a pizzeria, created as an example of a digital solution for local and small businesses.",
-            "overview": "Antica Braceria is a landing page concept for a pizzeria. The project explores a clear presentation of the offer, a conversion-oriented visual structure, and a responsive experience designed to work effectively on every device."
+            "overview": "A landing page concept for a wood-fired pizzeria: menu (also as PDF), opening hours, address with map, and buttons that start a phone call. Built with Tailwind CSS and JavaScript. A demo project: it offers no online booking or ordering and has no commercial results."
         },
         "aurastudio": {
-            "description": "A landing page concept for a beauty salon, also suitable for hairdressers and beauty salons, designed to enhance the identity of the business and offer an elegant and professional online experience.",
-            "overview": "AURA STUDIO is a premium website concept designed for a beauty salon that wants to communicate elegance, attention to detail, and brand identity. The design combines editorial typography, impactful imagery, and a refined palette to create a visual experience consistent with the salon's positioning. The property features the main services, the stylist team, a gallery of works and a section dedicated to booking, with an interface designed to guide the user from discovering the salon to contact."
+            "description": "A landing page concept for hair and beauty salons, designed to enhance the identity of the business and offer an elegant and professional online experience.",
+            "overview": "AURA STUDIO is a landing page concept for a fictional beauty salon. The page presents the services, the stylist team, a gallery of work and contact details, with editorial typography and a consistent palette. It is a demo project: it offers no online booking and has no commercial results."
         }
     },
 
     "projectDetail": {
+        "status": "Status",
+        "seeServices": "View services",
+        "nextProject": "Another project: {{project}}",
+        "reviewFocus": "Under revision",
         "seoTitle": "{{project}} | Project by {{name}}",
         "imageAlt": "Preview of {{project}}, a project by Mirko Freschi",
         "imageCaption": "Project preview for {{project}}",
@@ -102,11 +112,11 @@
         },
         "afpA": {
             "title": "Apple Foundation Program (Advanced)",
-            "description": "Participated in the Apple Foundation Program, completing the foundational course focused on watchOS, tvOS development, design thinking, and collaborative product creation."
+            "description": "Completed the Apple Foundation Program Advanced Course, focused on iOS, watchOS and tvOS development and on frameworks for augmented reality and artificial intelligence."
         },
         "afpB": {
             "title": "Apple Foundation Program (Basic)",
-            "description": "Participated in the Apple Foundation Program, completing the foundational course focused on iOS development, design thinking, and collaborative product creation."
+            "description": "Completed the Apple Foundation Program Base Course, focused on iOS development and collaborative product creation."
         },
         "skillR": {
             "title": "Skill Refinement & Technical Refresh",
@@ -131,6 +141,7 @@
     },
 
     "certification":{
+        "badgeAlt": "{{title}} badge",
         "section": "Certifications & Achievements",
         "issued": "Issued",
         "verify": "Verify Credential",
@@ -151,10 +162,6 @@
         "showLess": "View Less",
         "work": "Work: {{work}}",
         "project": "Project: {{project}}",
-        "petSittingAle":{
-            "description": "Mirko was professional, easy to communicate with, and genuinely cared about creating the right website for my business. He listened to every request, offered valuable advice, and delivered exactly what I needed. The whole experience was smooth from start to finish.",
-            "work": "Pet Sitting Ale"
-        },
         "LorenzoScatolon":{
             "description": "A professional and precise person who listened to me during the process of creating what I needed by listening to my directives, with very good timing and very reasonable prices. I would still work with this person more than willingly.",
             "work": "UI Fix"
@@ -166,26 +173,29 @@
     },
 
     "contact":{
-        "title": "Let's Connect",
-        "subtitle": "Follow my journey or get in touch through my social channels."
+        "emailPrompt": "Email me at",
+        "emailFollowUp": "and tell me what you need. You can follow my work on social media.",
+        "title": "Let's talk about your project"
     },
 
     "service": {
+        "projectsSection": "Projects",
+        "projectsTitle": "Web projects",
         "section": "Services",
-        "title": "How I can Help You",
-        "description": "Web development, native iOS development and UI/UX design services by Mirko Freschi for clear, reliable and maintainable digital products.",
+        "title": "How I Can Help You",
+        "description": "Landing pages, business websites, redesigns, iOS apps and UI/UX design by Mirko Freschi, a freelance developer in Palermo working remotely.",
         "services":{
             "web":{
                 "title": "Web Development",
-                "description": "Clean, responsive websites designed for clarity and usability."
+                "description": "Landing pages, business websites and redesigns that work on phones and desktops."
             },
             "ios":{
-                "title": "IOS Development",
-                "description": "Native iOS apps built with performance and user experience in mind."
+                "title": "iOS Development",
+                "description": "Native iOS interfaces and apps in Swift and SwiftUI, built for usability and responsiveness."
             },
             "ui": {
                 "title": "UI & UX Design",
-                "description": "Interface and experience design focused on structure and flow."
+                "description": "Page structure, user flow and interface that make the next step clear."
             }
         },
         "hosting": {
@@ -194,10 +204,12 @@
             "detail": "Technical Details",
             "options": {
                 "optionA": {
+                    "label": "Option A",
                     "title": "Client-managed hosting",
                     "description": "I work directly with your existing hosting setup and provide everything needed for deployment."
                 },
                 "optionB": {
+                    "label": "Option B",
                     "title": "Developer-managed hosting",
                     "description": "Hosting and setup can be managed by me if required, depending on project scope."
                 }
@@ -212,13 +224,14 @@
     },
 
     "engagment":{
+        "start": "To get started, tell me in your email what your business does, what you need and, if you have one, your current website address.",
         "section": "Engagement",
         "title": "Ways of Working Together",
         "description": "Simple, transparent collaboration models tailored to different project scopes.",
         "type": {
             "project":{
                 "title": "Project Based",
-                "description": "Fixed scope, clear timeline."
+                "description": "Scope and timeline agreed before we start."
             },
             "ongoing": {
                 "title": "Hourly / Ongoing",
@@ -233,7 +246,7 @@
     },
 
     "cookie": {
-        "title": "We use Cookie",
+        "title": "We use cookies",
         "body": "This website uses technical storage and, only with your consent, Google Analytics 4 cookies with pseudonymous identifiers, to produce aggregate traffic statistics. The data is not used for advertising profiling.",
         "privacy": "Read the ",
         "button": "Accept",
@@ -250,56 +263,370 @@
 
     "seo": {
         "homeTitle": "Mirko Freschi | Web & iOS Developer",
-        "homeDescription": "Freelance Web and iOS Developer based in Palermo, Italy, working remotely with clients worldwide. Fast, accessible and maintainable digital products.",
+        "homeDescription": "Mirko Freschi, freelance developer in Palermo: landing pages, business websites, redesigns and iOS apps. Also working remotely.",
         "servicesTitle": "Web, iOS & UI/UX Development Services | Mirko Freschi"
     },
 
     "privacy": {
         "title": "Privacy & Cookie Policy",
-        "lastUpdated": "Last updated",
-        "date": "December 30, 2026",
-        "intro1": "This website represents my personal professional portfolio. It does not constitute a business activity, does not sell services or products, and does not collect personal data for commercial purposes.",
-        "intro2": "On this page, I transparently explain how the very few data generated by your navigation are managed, in compliance with the EU Regulation 2016/679 (GDPR) and the main global privacy regulations.",
-        "owner": {
-        "title": "Data Controller",
-        "desc": "The Data Controller is the owner of the portfolio:",
-        "name": "Full Name:",
-        "location": "Location:",
-        "city": "Palermo",
-        "email": "Contact Email:"
-        },
-        "analytics": {
-        "title": "Types of Data Collected and Google Analytics",
-        "desc1": "To understand how many people visit my portfolio and which projects generate the most interest, I use the statistical service",
-        "desc2": "provided by Google Ireland Limited. The Google Analytics 4 tag is loaded and managed through Google Tag Manager and only starts after your consent. Statistical events are collected by Google Analytics 4.",
-        "desc3": "Google Analytics 4 links visits to pseudonymous identifiers, which I look at in the form of aggregate statistics. In particular:",
-        "ip": "IP addresses:",
-        "ipDesc": "According to Google's documentation, Google Analytics 4 does not log or store IP addresses: it uses them to derive an approximate location and for basic services such as spam detection, then discards them.",
-        "sharing": "Data sharing:",
-        "sharingDesc": "In the Google Analytics account, the four data sharing options (Google products and services, modelling contributions and business insights, technical support, recommendations for your business) are turned off, and Google Signals is not active. The Analytics property is, however, linked to Google Search Console: this link allows data to be related between the two Google services.",
-        "forms": "No Contact Forms:",
-        "formsDesc": "There are no data entry forms on the site. The only contact channels are direct links to my social profiles or my email.",
-        "conclusion": "The data concerns how the site is used (e.g. pages viewed, time spent on the portfolio, general browser and device information). After your consent, Google Analytics 4 records in particular: the pages viewed, including when you move from one page to another without the site reloading; clicks on outbound links to other sites, detected automatically, with the destination address; clicks on email links (the \"contact_email_click\" event), for which, besides the data common to events, such as the page address, only the position of the link is added (\"contact\", \"footer\", \"privacy\" or \"other\"), never the email address or the \"mailto:\" link; scrolling a page down to 90% (the \"scroll\" event). A click on an email link does not mean that a message has been sent."
-        },
-        "consent": {
-        "title": "Legal Basis for Processing and Consent",
-        "desc1": "Statistical tracking only occurs if you express your",
-        "desc2": "explicit consent",
-        "desc3": "by clicking \"Accept\" on the initial banner. If you click \"Reject\" instead, Google Analytics will remain completely blocked. You can change your choice at any time from the \"Manage cookie preferences\" link in the footer. The legal basis is your free and revocable consent at any time."
-        },
-        "cookies": {
-        "title": "Details of Cookies Used",
-        "desc": "This site uses only the following categories of cookies and browser storage:",
-        "technical": "Technical Cookies (necessary):",
-        "technicalDesc": "Your choice on the banner (accepting or rejecting statistical cookies) is stored in your browser's local storage (localStorage), not in a cookie, and is treated as valid for 180 days. Only if the browser does not allow a rejection to be saved there, the site stores it in a first-party technical cookie (\"cookie-consent-rejected\") set to expire after 180 days (the browser may shorten this), which is deleted when you accept again. This storage does not require consent and is not used to identify you. If the browser blocks every form of storage, your rejection applies to the tab where you make it and is passed on to the site's other open tabs where the browser allows it, but it may not survive a reload: in that case a previous consent could be used again. To prevent this, delete this site's data in your browser settings. The first-party \"lang\" cookie is set only if you open a link that forces the language (/eng or /it?lang=it); it expires after 1 day.",
-        "statistical": "Statistical Cookies (first-party):",
-        "statisticalDesc": "Set on this site's domain by Google Analytics, only with prior consent. The durations shown are the configured ones: your browser may delete them earlier.",
-        "gaDesc": "Distinguishes visitors through a pseudonymous identifier (configured duration: 30 days from creation, not renewed).",
-        "gaStarDesc": "Maintains the session state (configured duration: 30 days from creation, not renewed)."
-        },
-        "rights": {
-        "title": "User Rights",
-        "desc": "Even in the absence of direct identifying data, you have the right to check the status of your consent, revoke it, or request information at the email address indicated in Point 1."
-        }
+        "updated": "Last updated: 31 December 2026",
+        "intro1": "How Mirko Freschi processes the data of people who visit the site or get in touch: analytics, cookies, hosting, email and your rights.",
+        "intro2": "This is my professional portfolio, where I present projects and web and iOS app development services. The site has no contact forms or online purchases. This policy covers visitors, people who write to me and the authors of reviews.",
+        "contents": "Contents",
+        "sections": [
+            {
+                "id": "controller",
+                "title": "1. Data controller",
+                "blocks": [
+                    {
+                        "text": "Mirko Freschi, Palermo, Italy."
+                    },
+                    {
+                        "text": "Email for privacy and data requests: privacy@mirkofreschi.com"
+                    },
+                    {
+                        "text": "Messages sent to this address are forwarded through Cloudflare to my personal Gmail mailbox. I reply from that mailbox, so the reply comes from a Gmail address."
+                    }
+                ]
+            },
+            {
+                "id": "data",
+                "title": "2. Which data I process and where it comes from",
+                "blocks": [
+                    {
+                        "list": [
+                            "Technical data sent by your browser when you visit the site.",
+                            "Data on how the site is used, collected by Google Analytics only with your consent.",
+                            "Your cookie choice, stored in your browser.",
+                            "Contact details and content of the messages you send me by email, WhatsApp or social media, including your phone number if we use WhatsApp.",
+                            "Data needed for quotes, agreements and receipts, which you give me.",
+                            "Review texts provided by their authors."
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "purposes",
+                "title": "3. Why I process it and on what basis",
+                "blocks": [
+                    {
+                        "table": {
+                            "head": [
+                                "Purpose",
+                                "Legal basis"
+                            ],
+                            "rows": [
+                                [
+                                    "Showing the site in your language and keeping it secure",
+                                    "Legitimate interest in a working, secure site"
+                                ],
+                                [
+                                    "Visit statistics",
+                                    "Your consent"
+                                ],
+                                [
+                                    "Preparing quotes and managing agreements",
+                                    "Steps you request before entering into a contract, and performance of the contract"
+                                ],
+                                [
+                                    "Replying to other messages",
+                                    "Legitimate interest in replying"
+                                ],
+                                [
+                                    "Issuing and keeping tax documents",
+                                    "Legal obligations"
+                                ],
+                                [
+                                    "Keeping a record of agreements and protecting my rights",
+                                    "Legitimate interest"
+                                ],
+                                [
+                                    "Publishing reviews",
+                                    "The author's consent"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "Providing data is optional. Without contact details I cannot reply; without the data needed for a quote, agreement or receipt I cannot prepare it."
+                    }
+                ]
+            },
+            {
+                "id": "cookie-policy",
+                "title": "4. Cookie Policy: Google Analytics, cookies and storage",
+                "blocks": [
+                    {
+                        "text": "I use Google Analytics 4 (GA4), provided by Google Ireland Limited, to understand how many people visit the site and which projects attract the most interest. It is loaded through Google Tag Manager and starts only if you click \"Accept\". If you click \"Reject\", it stays blocked. The Google Ads Data Processing Terms, incorporated into the Google Analytics terms, name Google as processor: for Analytics, Google Ireland Limited processes the data on my behalf under these terms. The Google Tag Manager use policy also refers to them: https://business.safety.google/adsprocessorterms/"
+                    },
+                    {
+                        "text": "GA4 links visits to pseudonymous identifiers, which I view as aggregate statistics. It records:"
+                    },
+                    {
+                        "list": [
+                            "pages viewed, including when you move between pages without the site reloading;",
+                            "general browser and device information and the time spent on the site;",
+                            "clicks on links to other sites, with the destination address;",
+                            "clicks on email links (the \"contact_email_click\" event), with only the position of the link and never the email address;",
+                            "scrolling a page down to 90%."
+                        ]
+                    },
+                    {
+                        "text": "A click on an email link does not mean a message has been sent."
+                    },
+                    {
+                        "text": "According to Google's documentation, for visitors from the European Union, Switzerland and the United Kingdom, GA4 uses the IP address only to derive an approximate location, such as city and country, and discards it before logging the data. For visitors from other countries it may also use it for basic services, such as spam detection, and then discards it. The options for sharing data with Google are turned off, Google Signals is not active and I do not use the data for personalised advertising. The property is linked to Google Search Console, so data from the two services can be related. How Google uses data from sites that use its services: https://policies.google.com/technologies/partner-sites"
+                    },
+                    {
+                        "heading": "Technical storage"
+                    },
+                    {
+                        "text": "Your choice on the banner (accepting or rejecting analytics) is saved in your browser's local storage (localStorage, \"cookie-consent\" entry), which is not a cookie, and is treated as valid for 180 days."
+                    },
+                    {
+                        "text": "Only if your browser does not allow a rejection to be saved there, the site stores it in a first-party technical cookie (\"cookie-consent-rejected\") set to expire after 180 days (your browser may shorten this), which is deleted when you accept again. This storage does not require consent and is not used to identify you."
+                    },
+                    {
+                        "text": "If your browser blocks every form of storage, your rejection applies to the tab where you make it and is passed on to the site's other open tabs where the browser allows it, but it may not survive a reload: in that case a previous consent could be used again. To prevent this, delete this site's data in your browser settings."
+                    },
+                    {
+                        "text": "The first-party \"lang\" cookie is set only if you open a link that forces the language (/eng or /it?lang=it); it expires after 1 day."
+                    },
+                    {
+                        "heading": "First-party analytics cookies, with consent only"
+                    },
+                    {
+                        "table": {
+                            "head": [
+                                "Cookie",
+                                "What it does",
+                                "Configured duration"
+                            ],
+                            "rows": [
+                                [
+                                    "`_ga`",
+                                    "Distinguishes visitors through a pseudonymous identifier",
+                                    "30 days from creation, not renewed"
+                                ],
+                                [
+                                    "`_ga_*`",
+                                    "Keeps the session state",
+                                    "30 days from creation, not renewed"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "Your browser may delete them earlier."
+                    }
+                ]
+            },
+            {
+                "id": "hosting",
+                "title": "5. Hosting and technical data",
+                "blocks": [
+                    {
+                        "text": "The site is hosted by Vercel Inc. (United States). To serve pages and protect the service, technical request data is processed, including IP address, approximate location derived from it, date and time, requested page with any address parameters, browser information and your browser language, used to offer you the Italian or English version. To protect the service, the originating network and technical characteristics of the connection are also processed. I can view IP addresses in the Vercel dashboard. Vercel also processes data under its own privacy notice: https://vercel.com/legal/privacy-notice"
+                    },
+                    {
+                        "text": "Cloudflare manages the domain's DNS and, to do so, processes technical data about DNS requests. It does not host the site: page traffic goes directly to Vercel, without passing through Cloudflare's proxy. Cloudflare's privacy policy: https://www.cloudflare.com/privacypolicy/"
+                    },
+                    {
+                        "text": "This technical data is separate from Google Analytics statistics and is processed even if you reject analytics cookies."
+                    }
+                ]
+            },
+            {
+                "id": "contact",
+                "title": "6. Email, WhatsApp and social media",
+                "blocks": [
+                    {
+                        "text": "**Email.** If you write to me, I use your contact details and message to reply and, if you ask, to prepare a quote and manage the agreement. My mailbox is a personal Gmail account: the service is provided by Google Ireland Limited, which processes data as an independent controller under its own privacy policy: https://policies.google.com/privacy"
+                    },
+                    {
+                        "text": "**Quotes and receipts.** I send them manually through Gmail or WhatsApp. For those sent through WhatsApp, I keep a copy outside the platform, in my administrative records. I also keep a documentary copy of relevant contractual agreements reached through WhatsApp. These copies are separate from the messages in the chat."
+                    },
+                    {
+                        "text": "**Archive.** I keep copies of quotes, receipts and agreements in iCloud, Apple's online storage service, provided by Apple Distribution International Limited (Ireland). Apple's privacy policy: https://www.apple.com/legal/privacy/en-ww/. Documents and messages exchanged by email or WhatsApp are also processed by Gmail or WhatsApp."
+                    },
+                    {
+                        "text": "**WhatsApp chat backup.** I use personal WhatsApp Messenger, with a weekly backup of chats to iCloud, Apple's service, protected by end-to-end encryption. The backup may include messages and media, including yours, and is separate from the copies of documents I choose to archive in iCloud. The end-to-end encryption mentioned here applies to this backup, not to archived documents or any other copies. A chat I delete may remain in the latest backup until a new, successfully completed backup replaces it. I cannot say when every copy is permanently erased."
+                    },
+                    {
+                        "text": "**WhatsApp.** If we communicate on WhatsApp, I use your number, the messages and the documents we exchange to reply and to handle quotes, agreements and receipts. In the European Region the service is provided by WhatsApp Ireland Limited, which processes data under its own privacy policy. WhatsApp Ireland also relies on other Meta companies. WhatsApp's privacy policy: https://www.whatsapp.com/legal/privacy-policy-eea"
+                    },
+                    {
+                        "text": "**@mirkofreschi.com addresses.** Messages sent to the domain go through Cloudflare Email Routing, a forwarding service rather than a mailbox, which delivers them to my Gmail account; I reply from there, not from a domain address. To be forwarded, the message, including its content and attachments, passes through Cloudflare's systems. Cloudflare checks the sender's authentication and may reject messages that fail these checks. For a limited period I can view a log of forwarded messages with data such as sender, recipient, subject and outcome."
+                    },
+                    {
+                        "text": "**Social media.** If you contact me through Instagram or another social network, the conversation stays in my account on that platform. The platform processes it under its own privacy policy, including for purposes it decides on its own. I use the messages to reply and handle your request. The social links on the site lead to external services with their own policies."
+                    }
+                ]
+            },
+            {
+                "id": "reviews",
+                "title": "7. Reviews",
+                "blocks": [
+                    {
+                        "text": "I publish reviews with their text, rating and type of work, with the authors' consent. The text may make it possible to recognise the author. Authors can ask me at any time to change or remove it."
+                    }
+                ]
+            },
+            {
+                "id": "recipients",
+                "title": "8. Recipients and providers",
+                "blocks": [
+                    {
+                        "list": [
+                            "Vercel: website hosting.",
+                            "Cloudflare: DNS and forwarding of the domain's email.",
+                            "Google: Analytics and Gmail (Google Ireland Limited); Google Tag Manager, used to load Analytics.",
+                            "WhatsApp (WhatsApp Ireland Limited), supported by other Meta companies, if we use it to communicate.",
+                            "Apple (Apple Distribution International Limited): storage in iCloud of copies of quotes, receipts and agreements and, separately, of WhatsApp chat backups.",
+                            "The social platforms you choose to contact me through.",
+                            "Tax or legal advisers and public authorities, when needed to meet legal obligations or protect a right."
+                        ]
+                    },
+                    {
+                        "text": "Published reviews are visible to anyone visiting the site. I do not sell your data."
+                    }
+                ]
+            },
+            {
+                "id": "transfers",
+                "title": "9. Transfers outside the European Economic Area",
+                "blocks": [
+                    {
+                        "text": "Some providers may process data outside the European Economic Area, including in the United States. The safeguards depend on the service:"
+                    },
+                    {
+                        "list": [
+                            "**Google Analytics and Google Tag Manager:** Google relies on the EU-US Data Privacy Framework, in which Google LLC participates, and may use standard contractual clauses where no framework permitting the transfer applies.",
+                            "**Gmail:** Google states that, depending on the transfer, it relies on adequacy decisions (including, for Google LLC and its covered US subsidiaries, the Data Privacy Framework) and, where required, on standard contractual clauses.",
+                            "**Vercel:** Vercel Inc. is certified under the EU-US Data Privacy Framework. Its privacy notice also refers, in general terms, to standard contractual clauses or other legal mechanisms.",
+                            "**Cloudflare:** Cloudflare, Inc. is certified under the EU-US Data Privacy Framework. Its data processing addendum provides that, for the data it applies to, transfers not covered by that framework rely on standard contractual clauses.",
+                            "**WhatsApp:** WhatsApp's privacy policy for the European Region refers, depending on the transfer, to adequacy decisions, the EU-US Data Privacy Framework for WhatsApp LLC and Meta Platforms, Inc., only for the services covered by their certifications, standard contractual clauses or, in some cases, derogations provided by law.",
+                            "**iCloud (archived documents and chat backups):** Apple states that the personal data it collects is generally stored by Apple Inc. in the United States and that transfers of data collected in the European Economic Area are governed by standard contractual clauses."
+                        ]
+                    },
+                    {
+                        "text": "You can write to me for information about these safeguards and how to obtain a copy, where available."
+                    }
+                ]
+            },
+            {
+                "id": "retention",
+                "title": "10. How long I keep data",
+                "blocks": [
+                    {
+                        "table": {
+                            "head": [
+                                "Data",
+                                "Retention"
+                            ],
+                            "rows": [
+                                [
+                                    "Analytics event data",
+                                    "2 months"
+                                ],
+                                [
+                                    "Analytics user-level data",
+                                    "14 months; the period restarts with each new activity"
+                                ],
+                                [
+                                    "Cookies and consent choice",
+                                    "The durations in section 4"
+                                ],
+                                [
+                                    "Email enquiries that lead to no agreement",
+                                    "12 months from the last contact, unless there is a documented need to keep them"
+                                ],
+                                [
+                                    "Quotes not accepted, including archived copies",
+                                    "12 months from the last contact, unless there is a documented need to keep them"
+                                ],
+                                [
+                                    "Accepted quotes, including archived copies",
+                                    "10 years, within the limits of applicable obligations and the protection of rights"
+                                ],
+                                [
+                                    "Contractual communications by email",
+                                    "10 years, within the limits of applicable obligations and the protection of rights"
+                                ],
+                                [
+                                    "Copies of contractual agreements",
+                                    "For as long as applicable obligations and the protection of rights require"
+                                ],
+                                [
+                                    "Receipts, including copies, and other tax and accounting records",
+                                    "For as long as applicable tax and accounting law requires"
+                                ],
+                                [
+                                    "Ordinary chats and messages on WhatsApp and social media",
+                                    "While they are useful for handling the conversation; I then delete them manually"
+                                ],
+                                [
+                                    "WhatsApp chat backups in iCloud",
+                                    "Weekly backup; a deleted chat may remain in the latest backup until a new, successfully completed backup replaces it"
+                                ],
+                                [
+                                    "Hosting, DNS and email forwarding technical data",
+                                    "According to each provider's criteria (see below)"
+                                ],
+                                [
+                                    "Reviews",
+                                    "Online until removal is requested or I decide to take them down"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "The periods during which some logs can be viewed in providers' dashboards are not necessarily the periods for which data is retained or after which it is deleted. Those depend on each provider's policies and may not be stated as a precise duration."
+                    },
+                    {
+                        "text": "Standard aggregated Analytics reports are not subject to the 2 and 14 month limits. I periodically check my mailbox, my iCloud archive and my chats to apply these criteria. Deleting a chat or message does not delete the copies of documents I keep, nor necessarily those held by the other person or the platform."
+                    }
+                ]
+            },
+            {
+                "id": "rights",
+                "title": "11. Your rights",
+                "blocks": [
+                    {
+                        "text": "You can ask for access to your data, rectification, erasure and restriction of processing. For data you provided, processed by automated means on the basis of consent or a contract, you can also ask for portability."
+                    },
+                    {
+                        "text": "**Right to object: where I process data on the basis of legitimate interest, you can object at any time on grounds relating to your particular situation.**"
+                    },
+                    {
+                        "text": "Write to the address in section 1. If I have reasonable doubts about your identity I may ask for information to verify it. For statistical data, which is not linked to your name, I may need the cookie identifier. I look for the data concerned and reply within one month; where the GDPR allows, this can be extended by two further months, and I will tell you within the first month. If your request is justified and no obligation or need to protect rights requires me to keep the data, I erase it or restrict its processing. Deleting a chat from the phone does not immediately erase any copies held in the backup: see section 6."
+                    },
+                    {
+                        "text": "I make no automated decisions that affect you."
+                    }
+                ]
+            },
+            {
+                "id": "withdrawal",
+                "title": "12. Withdrawing consent and complaints",
+                "blocks": [
+                    {
+                        "text": "You can withdraw consent to analytics through \"Manage cookie preferences\" at the bottom of every page; for reviews, by writing to me. Withdrawal does not affect the lawfulness of earlier processing."
+                    },
+                    {
+                        "text": "You can lodge a complaint with the Italian Data Protection Authority (https://www.garanteprivacy.it) or with the supervisory authority of the EU country where you live, work or believe the infringement took place."
+                    }
+                ]
+            },
+            {
+                "id": "updates",
+                "title": "13. Updates",
+                "blocks": [
+                    {
+                        "text": "I may update this policy. The version published on this page is the one in force."
+                    }
+                ]
+            }
+        ]
     }
 }

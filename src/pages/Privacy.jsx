@@ -1,11 +1,87 @@
 import "./style/Privacy.css";
+import { Fragment, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Navbar from "../components/navigation/Navbar";
 import Footer from "../components/section/Footer";
 import Seo from "../components/seo/Seo";
-import { useTranslation } from "react-i18next";
+
+// The policy text lives in the language files. It only uses **bold**, `code`,
+// web addresses and the privacy email, turned into elements here.
+const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|https:\/\/[^\s]+[^\s.,;:)]|privacy@mirkofreschi\.com)/g;
+
+function RichText({ text }) {
+    return text.split(INLINE).map((part, index) => {
+        if (part.startsWith("**")) {
+            return <strong key={index}><RichText text={part.slice(2, -2)} /></strong>;
+        }
+        if (part.startsWith("`")) {
+            return <code key={index}>{part.slice(1, -1)}</code>;
+        }
+        if (part.startsWith("https://")) {
+            return <a key={index} href={part} target="_blank" rel="noreferrer">{part}</a>;
+        }
+        if (part === "privacy@mirkofreschi.com") {
+            return <a key={index} href={`mailto:${part}`}>{part}</a>;
+        }
+        return <Fragment key={index}>{part}</Fragment>;
+    });
+}
+
+function Block({ block, labelledBy }) {
+    if (block.heading) {
+        return <h3>{block.heading}</h3>;
+    }
+
+    if (block.list) {
+        return (
+            <ul>
+                {block.list.map((item) => (
+                    <li key={item}><RichText text={item} /></li>
+                ))}
+            </ul>
+        );
+    }
+
+    if (block.table) {
+        return (
+            <div className="policy-table" role="region" aria-labelledby={labelledBy} tabIndex={0}>
+                <table>
+                    <thead>
+                        <tr>
+                            {block.table.head.map((cell) => (
+                                <th key={cell} scope="col">{cell}</th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {block.table.rows.map((row) => (
+                            <tr key={row[0]}>
+                                {row.map((cell, index) => (
+                                    <td key={index}><RichText text={cell} /></td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        );
+    }
+
+    return <p><RichText text={block.text} /></p>;
+}
 
 function Privacy(){
     const { t } = useTranslation();
+    const { hash } = useLocation();
+    const sections = t("privacy.sections", { returnObjects: true });
+
+    // The router does not scroll to anchors on in-app navigation.
+    useEffect(() => {
+        if (hash) {
+            document.getElementById(hash.slice(1))?.scrollIntoView();
+        }
+    }, [hash]);
 
     return(
     <>
@@ -17,112 +93,34 @@ function Privacy(){
         structuredData={null}
     />
     <Navbar />
-    <header className="ml-5 text-body">
-        <h1>
-            {t("privacy.title")}
-        </h1>
-        <sub>{t("privacy.lastUpdated")} <b>{t("privacy.date")}</b></sub>
-        <p>
-            {t("privacy.intro1")}
-        </p>
-        <p>
-            {t("privacy.intro2")}
-        </p>
-    </header>
+    <main id="privacy-body" className="text-body">
+        <header>
+            <h1>{t("privacy.title")}</h1>
+            <p className="policy-updated">{t("privacy.updated")}</p>
+            <p>{t("privacy.intro1")}</p>
+            <p>{t("privacy.intro2")}</p>
+        </header>
 
-    <div id="privacy-body" className="ml-5 text-body">
-        <article>
-            <header>
-                <h2>
-                    {t("privacy.owner.title")}
-                </h2>
-            </header>
-            <p>
-                {t("privacy.owner.desc")}
-            </p>
-            <ul>
-                <li>
-                    <b>{t("privacy.owner.name")} Mirko Freschi</b>
-                </li>
-                <li>
-                    <b>{t("privacy.owner.location")}</b> Palermo
-                </li>
-                <li>
-                    <b>{t("privacy.owner.email")}</b> <a href="mailto:mirkofreschi.dev@gmail.com">mirkofreschi.dev@gmail.com</a>
-                </li>
+        <nav aria-labelledby="policy-contents">
+            <h2 id="policy-contents">{t("privacy.contents")}</h2>
+            <ul className="policy-contents">
+                {sections.map((section) => (
+                    <li key={section.id}>
+                        <a href={`#${section.id}`}>{section.title}</a>
+                    </li>
+                ))}
             </ul>
-        </article>
+        </nav>
 
-        <article>
-            <h2>
-                {t("privacy.analytics.title")}
-            </h2>
-            <p>
-                {t("privacy.analytics.desc1")} <b>Google Analytics (G4A)</b>, {t("privacy.analytics.desc2")}
-            </p>
-            <p>
-                {t("privacy.analytics.desc3")}
-            </p>
-            <ul>
-                <li>
-                    <b>{t("privacy.analytics.ip")}</b> {t("privacy.analytics.ipDesc")}
-                </li>
-                <li>
-                    <b>{t("privacy.analytics.sharing")}</b> {t("privacy.analytics.sharingDesc")}
-                </li>
-                <li>
-                    <b>{t("privacy.analytics.forms")}</b> {t("privacy.analytics.formsDesc")}
-                </li>
-            </ul>
-            <br />
-            <p>
-                {t("privacy.analytics.conclusion")}
-            </p>
-        </article>
-
-        <article>
-            <h2>
-                {t("privacy.consent.title")}
-            </h2>
-            <p>
-                {t("privacy.consent.desc1")} <b>{t("privacy.consent.desc2")}</b> {t("privacy.consent.desc3")}
-            </p>
-        </article>
-
-        <article>
-            <h2>
-                {t("privacy.cookies.title")}
-            </h2>
-            <p>
-                {t("privacy.cookies.desc")}
-            </p>
-            <ol>
-                <li>
-                    <b>{t("privacy.cookies.technical")}</b> {t("privacy.cookies.technicalDesc")}
-                </li>
-                <li>
-                    <b>{t("privacy.cookies.statistical")}</b> {t("privacy.cookies.statisticalDesc")}
-                    <ul>
-                        <li>
-                            <b>`_ga`:</b> {t("privacy.cookies.gaDesc")}
-                        </li>
-                        <li>
-                            <b>`_ga_*`:</b> {t("privacy.cookies.gaStarDesc")}
-                        </li>
-                    </ul>
-                </li>
-            </ol>
-        </article>
-
-        <article>
-            <h2>
-                {t("privacy.rights.title")}
-            </h2>
-            <p>
-                {t("privacy.rights.desc")}
-            </p>
-        </article>
-    </div>  
+        {sections.map((section) => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                {section.blocks.map((block, index) => (
+                    <Block key={index} block={block} labelledBy={`${section.id}-title`} />
+                ))}
+            </section>
+        ))}
+    </main>
     <Footer />
     </>
     );

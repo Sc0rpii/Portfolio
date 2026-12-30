@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CardReviews from "../card/CardReviews";
 import { reviewsData } from "../../data/reviewsData";
+import { allProjects } from "../../data/projects";
+
+// A review stays hidden while its project is still being revised.
+const visibleReviews = reviewsData.filter(
+    (review) => !allProjects.some((project) => project.id === review.projectId && project.inReview),
+);
 
 function ArrowButton({ label, disabled, onClick, path }) {
     return (
@@ -76,7 +82,7 @@ function ReviewsCarousel() {
                 ref={scrollerRef}
                 className="flex flex-row items-start gap-5 px-2 py-5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden mt-3 motion-safe:scroll-smooth"
             >
-                {reviewsData
+                {visibleReviews
                 .toReversed()
                 .map((reviews) => (
                     <CardReviews

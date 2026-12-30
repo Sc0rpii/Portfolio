@@ -113,7 +113,7 @@ The website is available in English (root URLs) and Italian (URLs under /it). It
 ## Main pages
 
 - [Portfolio and professional profile](${getPageUrl()}): Overview of Mirko Freschi, technical expertise, selected work, experience, certifications, testimonials and contact channels.
-- [Development and design services](${getPageUrl("services")}): Web development, native iOS development and UI/UX design services, including project responsibilities and collaboration models.
+- [Development and design services](${getPageUrl("services")}): Landing pages, business websites, redesigns of existing sites, native iOS app development and UI/UX design, including project responsibilities and collaboration models.
 
 ## Projects
 

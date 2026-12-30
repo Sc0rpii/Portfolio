@@ -20,6 +20,7 @@ import {
 import { certificationsData } from "./data/certificationsData";
 import { useTranslation } from "react-i18next";
 import { getLocaleFromPathname, localizePath } from "./utils/locale";
+import { buildHomeStructuredData } from "./utils/pageStructuredData";
 
 function App() {
   const {t, } = useTranslation();
@@ -31,60 +32,16 @@ function App() {
   const siteUrl = getAbsoluteSiteUrl("/");
   const homeUrl = getAbsoluteSiteUrl(localizePath("/", locale));
   const homeDescription = t("seo.homeDescription");
-  const homeStructuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${siteUrl}#person`,
-        name: siteConfig.name,
-        url: siteUrl,
-        jobTitle: siteConfig.role,
-        description: homeDescription,
-        sameAs: siteConfig.socialProfiles,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Palermo",
-          addressRegion: "Sicilia",
-          addressCountry: "IT",
-        },
-        knowsAbout: [
-          "Web Development",
-          "iOS Development",
-          "React",
-          "Tailwind CSS",
-          "Swift",
-          "SwiftUI",
-          "UI/UX Design",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
-        url: homeUrl,
-        name: siteConfig.name,
-        description: homeDescription,
-        inLanguage: locale,
-        author: {
-          "@id": `${siteUrl}#person`,
-        },
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": `${homeUrl}#profile`,
-        url: homeUrl,
-        name: `${siteConfig.name} — ${siteConfig.role}`,
-        description: homeDescription,
-        inLanguage: locale,
-        mainEntity: {
-          "@id": `${siteUrl}#person`,
-        },
-        isPartOf: {
-          "@id": `${siteUrl}#website`,
-        },
-      },
-    ],
-  };
+  const homeStructuredData = buildHomeStructuredData({
+    locale,
+    siteUrl,
+    homeUrl,
+    name: siteConfig.name,
+    role: siteConfig.role,
+    localizedRole: t("hero.subtitle"),
+    description: homeDescription,
+    socialProfiles: siteConfig.socialProfiles,
+  });
 
   useEffect(() => {
     if (isScrollSync) {

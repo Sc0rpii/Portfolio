@@ -95,7 +95,7 @@ function Footer(){
             <Link
                 to={privacyPath}
                 className="inline-block text-sm transition-colors duration-200 font-display hover:text-primary">
-                    Privacy & Policy
+                    Privacy &amp; Cookie Policy
             </Link>
 
             <button

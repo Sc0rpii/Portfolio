@@ -15,7 +15,7 @@ function CardPortfolio({ id, img, width, height, title, descriptionKey }) {
             <div className="overflow-hidden">
                 <img
                     src={img}
-                    alt={`Screenshot of ${title}`}
+                    alt={t("portfolio.cardAlt", { project: title })}
                     width={width}
                     height={height}
                     loading="lazy"

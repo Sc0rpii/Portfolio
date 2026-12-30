@@ -1,0 +1,20 @@
+{
+    "note": "Review on hold until the Pet Sitting Ale project is complete and online. Nothing imports this file, so none of it reaches the public bundles. To republish: put the entry back in src/data/reviewsData.js, the texts back under reviews.petSittingAle in src/languages/it.json and eng.json, and remove inReview from professionalProjects.js.",
+    "entry": {
+        "id": 0,
+        "vote": 5,
+        "description": "reviews.petSittingAle.description",
+        "work": "reviews.petSittingAle.work",
+        "projectId": "pet-sitting-ale"
+    },
+    "texts": {
+        "it": {
+            "description": "Mirko è stato professionale, facile con cui comunicare e si preoccupava sinceramente di creare il sito web giusto per la mia attività. Ha ascoltato ogni mia richiesta, mi ha offerto preziosi consigli e mi ha fornito esattamente ciò di cui avevo bisogno. L'intera esperienza è stata fluida dall'inizio alla fine.",
+            "work": "Pet Sitting Ale"
+        },
+        "eng": {
+            "description": "Mirko was professional, easy to communicate with, and genuinely cared about creating the right website for my business. He listened to every request, offered valuable advice, and delivered exactly what I needed. The whole experience was smooth from start to finish.",
+            "work": "Pet Sitting Ale"
+        }
+    }
+}

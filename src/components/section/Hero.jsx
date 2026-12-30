@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom';
 import myPhoto from '../../assets/picture.webp';
 import CodeIcon from '../../assets/icon/Code.svg';
 import AppleIcon from '../../assets/icon/Apple.svg';
-import WindowsIcon from '../../assets/icon/Window.svg';
 import { useTranslation } from 'react-i18next';
 import { getLocaleFromPathname, localizePath } from '../../utils/locale';
 
@@ -29,9 +28,8 @@ function Hero(){
                         {t("hero.description3")}
                     </p>
                     <div className="flex gap-5 sm:gap-6">
-                        <img src={CodeIcon} alt="Web development" width="32" height="32" />
-                        <img src={AppleIcon} alt="iOS development" width="32" height="32" />
-                        <img src={WindowsIcon} alt="Windows development" width="32" height="32" />
+                        <img src={CodeIcon} alt={t("hero.iconWeb")} width="32" height="32" />
+                        <img src={AppleIcon} alt={t("hero.iconIos")} width="32" height="32" />
                     </div>
                     <div className="flex flex-col gap-3 min-[420px]:flex-row">
                         <Link

@@ -11,5 +11,7 @@ export const professionalProjects = [
         descriptionKey: "projects.petSittingAle.description",
         overviewKey: "projects.petSittingAle.overview",
         url: "https://petsittingale.mirkofreschi.com/",
+        // Still being revised: the page shows no external link to it.
+        inReview: true,
     }
 ];

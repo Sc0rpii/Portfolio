@@ -7,6 +7,9 @@
         "cta": "Torna alla home"
     },
     "navbar": {
+        "mainNav": "Navigazione principale",
+        "openMenu": "Apri menu",
+        "closeMenu": "Chiudi menu",
         "about": "Chi sono",
         "portfolio": "Portfolio",
         "services": "Servizi",
@@ -15,11 +18,13 @@
     },
 
     "hero": {
+        "iconWeb": "Sviluppo web",
+        "iconIos": "Sviluppo iOS",
         "title": "Ciao, sono Mirko Freschi",
         "subtitle": "Sviluppatore Web & iOS",
-        "description1": "Progetto e realizzo prodotti digitali puliti e affidabili, con particolare attenzione all'usabilità, alle prestazioni e alla manutenibilità a lungo termine.",
-        "description2": "Sono uno sviluppatore freelance con esperienza nella creazione di interfacce web e applicazioni iOS.",
-        "description3": "Mi concentro su chiarezza, struttura e soluzioni scalabili — sia che lavori con agenzie o clienti privati. Apprezzo il codice pulito, le decisioni di progettazione ponderate e la comunicazione chiara in ogni progetto.",
+        "description1": "Realizzo landing page e siti vetrina per piccole attività, professionisti e attività locali, e rifaccio siti datati o poco chiari.",
+        "description2": "Sono uno sviluppatore freelance di Palermo e lavoro anche da remoto. Sviluppo inoltre interfacce e app iOS in SwiftUI.",
+        "description3": "Lavoro con una comunicazione chiara e scrivo codice facile da mantenere.",
         "ButtonView": "Visualizza Portfolio",
         "ButtonContact": "Contattami"
     },
@@ -34,10 +39,10 @@
             "title": "Sviluppo Web",
             "description": "Creazione di applicazioni web moderne e reattive con codice pulito e manutenibile.",
             "responsive": "Layout reattivi",
-            "performance": "Costruzioni incentrate sulle prestazioni"
+            "performance": "Attenzione alle prestazioni"
         },
         "ios": {
-            "title": "Sviluppo IOS",
+            "title": "Sviluppo iOS",
             "description": "Creazione di interfacce iOS native con particolare attenzione all'usabilità e alla reattività.",
             "uikit": "Interfacce basate su UIKit",
             "lifecycle": "Ciclo di vita e ottimizzazione delle app",
@@ -46,26 +51,31 @@
     },
 
     "portfolio": {
-        "title": "Lavoro selezionato pronto per la produzione",
-        "subtitle": "Una selezione curata di progetti incentrati su usabilità, prestazioni e presentazione professionale."
+        "cardAlt": "Anteprima di {{project}}",
+        "title": "Progetti realizzati",
+        "subtitle": "Il sito di Pet Sitting Ale, sviluppato per una cliente, è in revisione prima della pubblicazione. I concept dimostrativi sono a parte, nella sezione Esplorazione."
     },
 
     "projects": {
         "petSittingAle": {
-            "description": "Una landing page moderna per un'attività di pet sitting focalizzata su un unico obiettivo: trasformare i visitatori in clienti.",
-            "overview": "PetsittingAle è un sito web sviluppato per un pet sitter con l'obiettivo di offrire una presenza online moderna e professionale, volta a convertire i visitatori in nuovi clienti. Il progetto è stato progettato concentrandosi sull'esperienza utente, sulla velocità di caricamento e sull'usabilità su qualsiasi dispositivo.\n\nLa landing page presenta chiaramente i servizi offerti, una galleria fotografica, una sezione dedicata alle recensioni dei clienti, alle FAQ e un invito all'azione finale che consente di contattare rapidamente il pet sitter tramite un modulo dedicato.\n\nTecnicamente, il progetto è stato sviluppato utilizzando HTML5, Tailwind CSS, JavaScript e PHP, con particolare attenzione alle buone pratiche di sviluppo. Il sistema di contatti utilizza PHPMailer per l'invio sicuro di e-mail tramite SMTP, evitando l'uso della funzione mail() di PHP e garantendo una maggiore affidabilità nella consegna dei messaggi.\n\nPer rendere il sito facilmente gestibile nel tempo, è stato progettato anche un sistema di recensioni basato su MariaDB, che consente ai clienti di inviare una recensione tramite un modulo dedicato. Ogni revisione viene inizialmente salvata come in attesa di approvazione e può essere moderata tramite un'area amministrativa protetta dall'autenticazione, da cui è possibile approvare, rifiutare o bloccare i contenuti prima di pubblicarli sul sito.\n\nDurante lo sviluppo sono state adottate diverse best practice relative alla sicurezza, tra cui la convalida dei dati lato client e lato server, l'uso di query preparate (PDO) per prevenire l'iniezione SQL, gestione sicura delle password tramite hashing, protezione delle credenziali tramite variabili d'ambiente e un framework progettato per essere facilmente estendibile con nuove funzionalità.\n\nQuesto progetto rappresenta un passo importante nel mio percorso verso lo sviluppo full-stack, consentendomi di integrare un frontend moderno con un vero backend e un database."
+            "description": "Sito per una cliente che offre pet sitting a Palermo: servizi, galleria, recensioni e richiesta via WhatsApp. In revisione prima della pubblicazione.",
+            "overview": "Sito web realizzato per una cliente che offre un servizio di pet sitting a Palermo, progettato per presentare i servizi e facilitare il contatto con la pet sitter. Include una galleria fotografica, una sezione recensioni e un modulo di richiesta: il modulo prepara un messaggio WhatsApp che il visitatore deve inviare, e le prenotazioni non sono gestite da un backend. Sviluppato con HTML, Tailwind CSS, JavaScript, PHP e MariaDB. Il progetto è in fase di revisione prima della pubblicazione definitiva.\n\nIl modulo di richiesta raccoglie le informazioni sull'animale, sul servizio e sulle date e le ordina nel messaggio WhatsApp che il visitatore invia. Le recensioni lasciate sul sito compaiono solo dopo l'approvazione da un'area riservata, così si controlla cosa viene pubblicato."
         },
         "anticaBraceria": {
             "description": "Un concept di landing page per una pizzeria, pensato come esempio di soluzione digitale per attività e piccole imprese locali.",
-            "overview": "Antica Braceria è un concept di landing page per una pizzeria. Il progetto esplora una presentazione chiara dell'offerta, una struttura visiva orientata alla conversione e un'esperienza responsive, pensata per essere efficace su ogni dispositivo."
+            "overview": "Concept di landing page per una pizzeria con forno a legna: menù anche in PDF, orari, indirizzo con mappa e pulsanti che avviano una chiamata telefonica. Realizzato con Tailwind CSS e JavaScript. Progetto dimostrativo: non prevede prenotazioni né ordini online e non ha risultati commerciali."
         },
         "aurastudio": {
-            "description": "Un concept di landing page per un salone di bellezza, adatto anche a parrucchieri e saloni estetici, pensato per valorizzare l'identità dell'attività e offrire un'esperienza online elegante e professionale.",
-            "overview": "AURA STUDIO è un concept di sito web premium progettato per un salone di bellezza che vuole comunicare eleganza, cura dei dettagli e identità del proprio brand. Il design combina una tipografia editoriale, immagini d'impatto e una palette raffinata per creare un'esperienza visiva coerente con il posizionamento del salone. La struttura presenta i principali servizi, il team di stylist, una galleria dei lavori e una sezione dedicata alla prenotazione, con un'interfaccia pensata per guidare l'utente dalla scoperta del salone fino al contatto."
+            "description": "Un concept di landing page per parrucchieri e saloni di bellezza, pensato per valorizzare l'identità dell'attività e offrire un'esperienza online elegante e professionale.",
+            "overview": "AURA STUDIO è un concept di landing page per un salone di bellezza immaginario. La pagina presenta i servizi, il team di stylist, una galleria dei lavori e i contatti, con una tipografia editoriale e una palette coerente. È un progetto dimostrativo: non prevede prenotazioni online e non ha risultati commerciali."
         }
     },
 
     "projectDetail": {
+        "status": "Stato",
+        "seeServices": "Vedi i servizi",
+        "nextProject": "Altro progetto: {{project}}",
+        "reviewFocus": "In fase di revisione",
         "seoTitle": "{{project}} | Progetto di {{name}}",
         "imageAlt": "Anteprima di {{project}}, un progetto di Mirko Freschi",
         "imageCaption": "Anteprima del progetto {{project}}",
@@ -102,11 +112,11 @@
         },
         "afpA": {
             "title": "Apple Foundation Program (Avanzato)",
-            "description": "Ha partecipato all'Apple Foundation Program, completando il corso fondamentale incentrato su watchOS, sviluppo tvOS, design thinking e creazione collaborativa di prodotti."
+            "description": "Ho completato il corso avanzato dell'Apple Foundation Program, incentrato sullo sviluppo per iOS, watchOS e tvOS e sui framework per realtà aumentata e intelligenza artificiale."
         },
         "afpB": {
             "title": "Apple Foundation Program (Base)",
-            "description": "Ha partecipato all'Apple Foundation Program, completando il corso fondamentale incentrato sullo sviluppo iOS, sul design thinking e sulla creazione collaborativa di prodotti."
+            "description": "Ho completato il corso base dell'Apple Foundation Program, incentrato sullo sviluppo iOS e sulla creazione collaborativa di prodotti."
         },
         "skillR": {
             "title": "Affinamento delle competenze e aggiornamento tecnico",
@@ -122,7 +132,7 @@
         },
         "ios": {
             "title": "Sviluppo iOS Nativo",
-            "description": "Ho iniziato a sviluppare applicazioni iOS native utilizzando SwiftUI, concentrandosi sulla moderna architettura iOS e sulle esperienze mobili incentrate sull'utente."
+            "description": "Ho iniziato a sviluppare applicazioni iOS native utilizzando SwiftUI, concentrandomi sulla moderna architettura iOS e sulle esperienze mobili incentrate sull'utente."
         },
         "webFoundation": {
             "title": "Fondamenti di Sviluppo Web",
@@ -131,6 +141,7 @@
     },
 
     "certification":{
+        "badgeAlt": "Badge {{title}}",
         "section": "Certificazioni e risultati",
         "issued": "Rilasciato",
         "verify": "Verifica delle credenziali",
@@ -151,10 +162,6 @@
         "showLess": "Visualizza meno",
         "work": "Lavoro: {{work}}",
         "project": "Progetto: {{project}}",
-        "petSittingAle":{
-            "description": "Mirko è stato professionale, facile con cui comunicare e si preoccupava sinceramente di creare il sito web giusto per la mia attività. Ha ascoltato ogni mia richiesta, mi ha offerto preziosi consigli e mi ha fornito esattamente ciò di cui avevo bisogno. L'intera esperienza è stata fluida dall'inizio alla fine.",
-            "work": "Pet Sitting Ale"
-        },
         "LorenzoScatolon":{
             "description": "Una persona professionale e precisa che mi ha ascoltato durante il processo di creazione di ciò che avevo bisogno ascoltando le mie direttive, con tempistiche molto buone e con prezzi decisamente ragionevoli. Lavorerei ancora con questa persona più che volentieri.",
             "work": "UI Fix"
@@ -166,26 +173,29 @@
     },
 
     "contact":{
-        "title": "Mettiti in Contatto",
-        "subtitle": "Segui il mio percorso o contattami tramite i miei canali social."
+        "emailPrompt": "Scrivimi a",
+        "emailFollowUp": "e raccontami cosa ti serve. Sui social trovi quello su cui sto lavorando.",
+        "title": "Parliamo del tuo progetto"
     },
 
     "service": {
+        "projectsSection": "Progetti",
+        "projectsTitle": "Progetti web",
         "section": "Servizi",
         "title": "Come posso aiutarti",
-        "description": "Servizi di sviluppo web, sviluppo iOS nativo e progettazione UI/UX di Mirko Freschi per prodotti digitali chiari, affidabili e manutenibili.",
+        "description": "Landing page, siti vetrina, restyling, app iOS e design UI/UX: i servizi di Mirko Freschi, sviluppatore freelance a Palermo, anche da remoto.",
         "services":{
             "web":{
                 "title": "Sviluppo Web",
-                "description": "Siti web puliti e reattivi, progettati per garantire chiarezza e usabilità."
+                "description": "Landing page, siti vetrina e restyling di siti esistenti, adatti a telefono e computer."
             },
             "ios":{
-                "title": "Sviluppo IOS",
-                "description": "App iOS native create pensando alle prestazioni e all'esperienza utente."
+                "title": "Sviluppo iOS",
+                "description": "Interfacce e app iOS native in Swift e SwiftUI, curate per usabilità e reattività."
             },
             "ui": {
                 "title": "UI & UX Design",
-                "description": "Progettazione dell'interfaccia e dell'esperienza focalizzata su struttura e flusso."
+                "description": "Struttura delle pagine, percorso dell'utente e interfaccia, per rendere chiaro cosa fare."
             }
         },
         "hosting": {
@@ -194,11 +204,13 @@
             "detail": "Dettagli Tecnici",
             "options": {
                 "optionA": {
+                    "label": "Opzione A",
                     "title": "Hosting gestito dal cliente",
                     "description": "Lavoro direttamente con la tua configurazione di hosting esistente e fornisco tutto il necessario per la distribuzione."
                 },
                 "optionB": {
-                    "title": "Hosting gestito dagli sviluppatori",
+                    "label": "Opzione B",
+                    "title": "Hosting gestito da me",
                     "description": "L'hosting e la configurazione possono essere gestiti da me se necessario, a seconda dell'ambito del progetto."
                 }
             }
@@ -212,16 +224,17 @@
     },
 
     "engagment":{
-        "section": "Coinvolgimento",
+        "start": "Per iniziare, indicami nell'email che attività hai, cosa ti serve e, se esiste, l'indirizzo del sito attuale.",
+        "section": "Collaborazione",
         "title": "Modi di lavorare insieme",
         "description": "Modelli di collaborazione semplici e trasparenti, adattati a diversi ambiti di progetto.",
         "type": {
             "project":{
-                "title": "Basato sul Progetto",
-                "description": "Ambito fisso, cronologia chiara."
+                "title": "A progetto",
+                "description": "Lavoro e tempi definiti prima di iniziare."
             },
             "ongoing": {
-                "title": "Orario / In corso",
+                "title": "A ore / Continuativo",
                 "description": "Collaborazione flessibile per esigenze a lungo termine."
             }
         }
@@ -250,56 +263,370 @@
 
     "seo": {
         "homeTitle": "Mirko Freschi | Sviluppatore Web & iOS",
-        "homeDescription": "Sviluppatore freelance Web e iOS a Palermo, disponibile da remoto in tutta Italia e nel mondo. Prodotti digitali veloci, accessibili e manutenibili.",
+        "homeDescription": "Mirko Freschi, sviluppatore freelance a Palermo: landing page, siti vetrina, restyling e app iOS. Lavoro anche da remoto.",
         "servicesTitle": "Servizi di Sviluppo Web, iOS & UI/UX | Mirko Freschi"
     },
 
     "privacy": {
         "title": "Privacy & Cookie Policy",
-        "lastUpdated": "Ultimo aggiornamento",
-        "date": "30 Dicembre 2026",
-        "intro1": "Questo sito web rappresenta il mio portfolio professionale personale. Non costituisce un'attività d'impresa, non vende servizi o prodotti e non raccoglie dati personali a fini commerciali.",
-        "intro2": "In questa pagina ti spiego in modo trasparente come vengono gestiti i pochissimi dati generati dalla tua navigazione, nel rispetto del Regolamento UE 2016/679 (GDPR) e delle principali normative globali sulla privacy.",
-        "owner": {
-        "title": "Titolare del trattamento",
-        "desc": "Il Titolare del trattamento dei dati è il proprietario del portfolio:",
-        "name": "Nome e Cognome:",
-        "location": "Località:",
-        "city": "Palermo",
-        "email": "Email di contatto:"
-        },
-        "analytics": {
-        "title": "Tipologia di Dati Raccolti e Google Analytics",
-        "desc1": "Per capire quante persone visitano il mio portfolio e quali progetti riscuotono maggiore interesse, utilizzo il servizio statistico",
-        "desc2": "fornito da Google Ireland Limited. Il tag di Google Analytics 4 viene caricato e gestito tramite Google Tag Manager e parte solo dopo il tuo consenso. Gli eventi statistici sono raccolti da Google Analytics 4.",
-        "desc3": "Google Analytics 4 associa le visite a identificativi pseudonimi, che io consulto sotto forma di statistiche aggregate. In particolare:",
-        "ip": "Indirizzi IP:",
-        "ipDesc": "Secondo la documentazione di Google, Google Analytics 4 non registra né memorizza gli indirizzi IP: li usa per ricavare una posizione approssimativa e per servizi di base, come il rilevamento dello spam, poi li scarta.",
-        "sharing": "Condivisione dei dati:",
-        "sharingDesc": "Nell'account Google Analytics le quattro opzioni di condivisione dei dati (prodotti e servizi Google, contributi alla generazione di modelli e insight sull'attività, assistenza tecnica, consigli per la tua attività) sono disattivate e Google Signals non è attivo. La proprietà Analytics è però collegata a Google Search Console: il collegamento permette di mettere in relazione dati tra i due servizi Google.",
-        "forms": "Nessun Form di Contatto:",
-        "formsDesc": "Sul sito non sono presenti moduli di inserimento dati. Gli unici canali di contatto sono i link diretti ai miei profili social o alla mia email.",
-        "conclusion": "I dati riguardano l'uso del sito (es. pagine visualizzate, tempo trascorso sul portfolio, informazioni generali su browser e dispositivo). Dopo il tuo consenso, Google Analytics 4 registra in particolare: le pagine visualizzate, anche quando passi da una pagina all'altra senza ricaricare il sito; i clic sui link in uscita verso altri siti, rilevati automaticamente, con l'indirizzo di destinazione; i clic sui link email (evento \"contact_email_click\"), per i quali oltre ai dati comuni agli eventi, come l'indirizzo della pagina, viene aggiunta solo la posizione del link (\"contact\", \"footer\", \"privacy\" o \"other\"), mai l'indirizzo email né il collegamento \"mailto:\"; lo scorrimento di una pagina fino al 90% (evento \"scroll\"). Un clic su un link email non significa che un messaggio sia stato inviato."
-        },
-        "consent": {
-        "title": "Base Giuridica del Trattamento e Consenso",
-        "desc1": "Il tracciamento statistico avviene unicamente se esprimi il tuo",
-        "desc2": "consenso esplicito",
-        "desc3": "cliccando su \"Accetta\" nel banner iniziale. Se clicchi invece su \"Rifiuta\", Google Analytics rimarrà completamente bloccato. Puoi cambiare la tua scelta in qualsiasi momento dal link \"Gestisci preferenze cookie\" nel footer. La base giuridica è il tuo consenso libero e revocabile in qualsiasi momento."
-        },
-        "cookies": {
-        "title": "Dettaglio dei Cookie Utilizzati",
-        "desc": "Questo sito utilizza solo le seguenti categorie di cookie e di memorizzazione nel browser:",
-        "technical": "Cookie Tecnici (necessari):",
-        "technicalDesc": "La tua scelta sul banner (accettazione o rifiuto dei cookie statistici) viene memorizzata nell'archiviazione locale del browser (localStorage), non in un cookie, ed è considerata valida per 180 giorni. Solo se il browser non consente di salvare lì un rifiuto, il sito lo memorizza in un cookie tecnico di prima parte (\"cookie-consent-rejected\"), con scadenza di 180 giorni (il browser può ridurla), eliminato quando accetti di nuovo. Queste memorizzazioni non richiedono consenso e non servono a identificarti. Se il browser blocca ogni forma di memorizzazione, il rifiuto vale nella scheda in cui lo esprimi e viene comunicato alle altre schede aperte del sito, se il browser lo consente, ma può non sopravvivere a una ricarica: in quel caso un consenso precedente potrebbe essere riutilizzato. Per evitarlo, elimina i dati di questo sito dalle impostazioni del browser. Il cookie di prima parte \"lang\" viene impostato solo se apri un link che forza la lingua (/eng o /it?lang=it); scade dopo 1 giorno.",
-        "statistical": "Cookie Statistici (di prima parte):",
-        "statisticalDesc": "Impostati sul dominio di questo sito da Google Analytics, solo previo consenso. Le durate indicate sono quelle configurate: il browser può eliminarli prima.",
-        "gaDesc": "Distingue i visitatori tramite un identificativo pseudonimo (durata configurata: 30 giorni dalla creazione, senza rinnovo).",
-        "gaStarDesc": "Mantiene lo stato della sessione (durata configurata: 30 giorni dalla creazione, senza rinnovo)."
-        },
-        "rights": {
-        "title": "Diritti dell'Utente",
-        "desc": "Anche in assenza di dati identificativi diretti, hai il diritto di verificare lo stato del tuo consenso, revocarlo o richiedere informazioni all'indirizzo email indicato al Punto 1."
-        }
+        "updated": "Ultimo aggiornamento: 31 dicembre 2026",
+        "intro1": "Come Mirko Freschi tratta i dati di chi visita il sito o lo contatta: statistiche, cookie, hosting, email e diritti.",
+        "intro2": "Questo è il mio portfolio professionale, dove presento progetti e servizi di sviluppo web e app iOS. Il sito non ha moduli di contatto né acquisti online. Questa informativa riguarda chi lo visita, chi mi scrive e gli autori delle recensioni.",
+        "contents": "Indice",
+        "sections": [
+            {
+                "id": "controller",
+                "title": "1. Titolare del trattamento",
+                "blocks": [
+                    {
+                        "text": "Mirko Freschi, Palermo, Italia."
+                    },
+                    {
+                        "text": "Email per la privacy e le richieste sui dati: privacy@mirkofreschi.com"
+                    },
+                    {
+                        "text": "I messaggi inviati a questo indirizzo sono inoltrati tramite Cloudflare alla mia casella Gmail personale. Ti rispondo da quella casella, quindi la risposta arriva da un indirizzo Gmail."
+                    }
+                ]
+            },
+            {
+                "id": "data",
+                "title": "2. Quali dati tratto e da dove vengono",
+                "blocks": [
+                    {
+                        "list": [
+                            "Dati tecnici inviati dal tuo browser quando visiti il sito.",
+                            "Dati sull'uso del sito, raccolti da Google Analytics solo con il tuo consenso.",
+                            "La tua scelta sui cookie, salvata nel tuo browser.",
+                            "Recapiti e contenuto dei messaggi che mi invii per email, WhatsApp o social, compreso il numero di telefono se usiamo WhatsApp.",
+                            "Dati necessari per preventivi, accordi e ricevute, che mi fornisci tu.",
+                            "Testi delle recensioni, forniti dai loro autori."
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "purposes",
+                "title": "3. Perché li tratto e su quale base",
+                "blocks": [
+                    {
+                        "table": {
+                            "head": [
+                                "Finalità",
+                                "Base giuridica"
+                            ],
+                            "rows": [
+                                [
+                                    "Mostrare il sito nella tua lingua e proteggerlo",
+                                    "Legittimo interesse a un sito funzionante e sicuro"
+                                ],
+                                [
+                                    "Statistiche di visita",
+                                    "Il tuo consenso"
+                                ],
+                                [
+                                    "Preparare preventivi e gestire accordi",
+                                    "Misure precontrattuali richieste da te ed esecuzione del contratto"
+                                ],
+                                [
+                                    "Rispondere ad altri messaggi",
+                                    "Legittimo interesse a rispondere"
+                                ],
+                                [
+                                    "Emettere e conservare documenti fiscali",
+                                    "Obblighi di legge"
+                                ],
+                                [
+                                    "Documentare gli accordi e tutelare i miei diritti",
+                                    "Legittimo interesse"
+                                ],
+                                [
+                                    "Pubblicare recensioni",
+                                    "Consenso dell'autore"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "Fornire i dati è facoltativo. Senza un recapito non posso risponderti; senza i dati necessari al preventivo, all'accordo o alla ricevuta non posso prepararli."
+                    }
+                ]
+            },
+            {
+                "id": "cookie-policy",
+                "title": "4. Cookie Policy: Google Analytics, cookie e memorizzazioni",
+                "blocks": [
+                    {
+                        "text": "Uso Google Analytics 4 (GA4), fornito da Google Ireland Limited, per capire quante persone visitano il sito e quali progetti interessano di più. È caricato tramite Google Tag Manager e parte solo se clicchi \"Accetta\". Se clicchi \"Rifiuta\", resta bloccato. I Termini per il trattamento dei dati di Google Ads, incorporati nei termini di Google Analytics, indicano Google come responsabile del trattamento: per Analytics, Google Ireland Limited tratta i dati per mio conto secondo questi termini. Anche le condizioni d'uso di Google Tag Manager li richiamano: https://business.safety.google/adsprocessorterms/"
+                    },
+                    {
+                        "text": "GA4 associa le visite a identificativi pseudonimi, che consulto come statistiche aggregate. Registra:"
+                    },
+                    {
+                        "list": [
+                            "le pagine visualizzate, anche quando passi da una pagina all'altra senza ricaricare il sito;",
+                            "informazioni generali su browser e dispositivo e il tempo trascorso sul sito;",
+                            "i clic sui link verso altri siti, con l'indirizzo di destinazione;",
+                            "i clic sui link email (evento \"contact_email_click\"), con la sola posizione del link e mai l'indirizzo email;",
+                            "lo scorrimento di una pagina fino al 90%."
+                        ]
+                    },
+                    {
+                        "text": "Un clic su un link email non significa che un messaggio sia stato inviato."
+                    },
+                    {
+                        "text": "Secondo la documentazione di Google, per i visitatori dell'Unione europea, della Svizzera e del Regno Unito GA4 usa l'indirizzo IP solo per ricavare una posizione approssimativa, come città e paese, e lo scarta prima di registrare i dati. Per i visitatori di altri paesi può usarlo anche per servizi di base, come il rilevamento dello spam, e poi lo scarta. Le opzioni di condivisione dei dati con Google sono disattivate, Google Signals non è attivo e non uso i dati per pubblicità personalizzata. La proprietà è collegata a Google Search Console, quindi i dati dei due servizi possono essere messi in relazione. Come Google usa i dati dei siti che adottano i suoi servizi: https://policies.google.com/technologies/partner-sites"
+                    },
+                    {
+                        "heading": "Memorizzazioni tecniche"
+                    },
+                    {
+                        "text": "La tua scelta sul banner (accettazione o rifiuto delle statistiche) è salvata nell'archiviazione locale del browser (localStorage, voce \"cookie-consent\"), che non è un cookie, ed è considerata valida per 180 giorni."
+                    },
+                    {
+                        "text": "Solo se il browser non consente di salvare lì un rifiuto, il sito lo memorizza in un cookie tecnico di prima parte (\"cookie-consent-rejected\"), con scadenza di 180 giorni (il browser può ridurla), eliminato quando accetti di nuovo. Queste memorizzazioni non richiedono consenso e non servono a identificarti."
+                    },
+                    {
+                        "text": "Se il browser blocca ogni forma di memorizzazione, il rifiuto vale nella scheda in cui lo esprimi e viene comunicato alle altre schede aperte del sito, se il browser lo consente, ma può non sopravvivere a una ricarica: in quel caso un consenso precedente potrebbe essere riutilizzato. Per evitarlo, elimina i dati di questo sito dalle impostazioni del browser."
+                    },
+                    {
+                        "text": "Il cookie di prima parte \"lang\" viene impostato solo se apri un link che forza la lingua (/eng o /it?lang=it); scade dopo 1 giorno."
+                    },
+                    {
+                        "heading": "Cookie statistici di prima parte, solo con il consenso"
+                    },
+                    {
+                        "table": {
+                            "head": [
+                                "Cookie",
+                                "A cosa serve",
+                                "Durata configurata"
+                            ],
+                            "rows": [
+                                [
+                                    "`_ga`",
+                                    "Distingue i visitatori con un identificativo pseudonimo",
+                                    "30 giorni dalla creazione, senza rinnovo"
+                                ],
+                                [
+                                    "`_ga_*`",
+                                    "Mantiene lo stato della sessione",
+                                    "30 giorni dalla creazione, senza rinnovo"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "Il browser può eliminarli prima."
+                    }
+                ]
+            },
+            {
+                "id": "hosting",
+                "title": "5. Hosting e dati tecnici",
+                "blocks": [
+                    {
+                        "text": "Il sito è ospitato da Vercel Inc. (Stati Uniti). Per mostrare le pagine e proteggere il servizio vengono trattati dati tecnici delle richieste, tra cui indirizzo IP, posizione approssimativa ricavata dall'IP, data e ora, pagina richiesta con gli eventuali parametri dell'indirizzo, informazioni sul browser e lingua del browser, usata per proporti la versione italiana o inglese. Per proteggere il servizio sono trattate anche la rete di provenienza e le caratteristiche tecniche della connessione. Posso consultare gli indirizzi IP nel pannello di Vercel. Vercel tratta dati anche secondo la propria informativa: https://vercel.com/legal/privacy-notice"
+                    },
+                    {
+                        "text": "Cloudflare gestisce il DNS del dominio e, per farlo, tratta dati tecnici delle richieste DNS. Non ospita il sito: il traffico delle pagine va direttamente a Vercel, senza passare dal proxy di Cloudflare. Informativa di Cloudflare: https://www.cloudflare.com/privacypolicy/"
+                    },
+                    {
+                        "text": "Questi dati tecnici sono distinti dalle statistiche di Google Analytics e vengono trattati anche se rifiuti i cookie statistici."
+                    }
+                ]
+            },
+            {
+                "id": "contact",
+                "title": "6. Email, WhatsApp e social",
+                "blocks": [
+                    {
+                        "text": "**Email.** Se mi scrivi, uso il tuo recapito e il contenuto del messaggio per risponderti e, se lo chiedi, preparare un preventivo e gestire l'accordo. La mia casella è un account Gmail personale: il servizio è fornito da Google Ireland Limited, che tratta i dati come titolare autonomo secondo la propria informativa: https://policies.google.com/privacy"
+                    },
+                    {
+                        "text": "**Preventivi e ricevute.** Li invio manualmente tramite Gmail o WhatsApp. Di quelli inviati tramite WhatsApp conservo una copia al di fuori della piattaforma, nella mia documentazione amministrativa. Conservo una copia documentale anche degli accordi contrattuali rilevanti raggiunti tramite WhatsApp. Queste copie sono distinte dai messaggi della chat."
+                    },
+                    {
+                        "text": "**Archivio.** Conservo le copie di preventivi, ricevute e accordi in iCloud, il servizio di archiviazione online di Apple, fornito da Apple Distribution International Limited (Irlanda). Informativa di Apple: https://www.apple.com/it/legal/privacy/it/. I documenti e i messaggi scambiati per email o WhatsApp sono trattati anche da Gmail o WhatsApp."
+                    },
+                    {
+                        "text": "**Backup delle chat WhatsApp.** Uso WhatsApp Messenger personale, con un backup settimanale delle chat su iCloud, il servizio di Apple, protetto da crittografia end-to-end. Il backup può includere messaggi e contenuti multimediali, anche tuoi, ed è distinto dalle copie di documenti che scelgo di archiviare in iCloud. La crittografia end-to-end indicata qui riguarda questo backup, non i documenti archiviati né altre eventuali copie. Una chat che elimino può restare nell'ultimo backup finché un nuovo backup, completato con successo, non lo sostituisce. Non posso indicare quando ogni copia venga cancellata definitivamente."
+                    },
+                    {
+                        "text": "**WhatsApp.** Se comunichiamo su WhatsApp, uso il tuo numero, i messaggi e i documenti scambiati per rispondere e gestire preventivi, accordi e ricevute. Nella Regione europea il servizio è fornito da WhatsApp Ireland Limited, che tratta i dati secondo la propria informativa. WhatsApp Ireland si avvale anche di altre società del gruppo Meta. Informativa di WhatsApp: https://www.whatsapp.com/legal/privacy-policy-eea"
+                    },
+                    {
+                        "text": "**Indirizzi @mirkofreschi.com.** I messaggi destinati al dominio passano da Cloudflare Email Routing, un servizio di inoltro e non una casella di posta, che li recapita alla mia casella Gmail; da lì rispondo, non da un indirizzo del dominio. Per l'inoltro il messaggio, compresi contenuto e allegati, transita dai sistemi di Cloudflare. Cloudflare verifica l'autenticazione del mittente e può rifiutare messaggi che non superano i controlli. Degli inoltri posso consultare per un periodo limitato un registro con dati come mittente, destinatario, oggetto ed esito."
+                    },
+                    {
+                        "text": "**Social.** Se mi contatti tramite Instagram o un altro social, la conversazione resta nel mio account su quella piattaforma. La piattaforma la tratta secondo la propria informativa, anche per finalità che decide autonomamente. Io uso i messaggi per risponderti e gestire la richiesta. I link social presenti sul sito portano a servizi esterni con informative proprie."
+                    }
+                ]
+            },
+            {
+                "id": "reviews",
+                "title": "7. Recensioni",
+                "blocks": [
+                    {
+                        "text": "Pubblico recensioni con testo, valutazione e tipo di lavoro, con il consenso degli autori. Il testo può consentire di riconoscere chi l'ha scritto. L'autore può chiedermi in ogni momento di modificarlo o rimuoverlo."
+                    }
+                ]
+            },
+            {
+                "id": "recipients",
+                "title": "8. Destinatari e fornitori",
+                "blocks": [
+                    {
+                        "list": [
+                            "Vercel: hosting del sito.",
+                            "Cloudflare: DNS e inoltro delle email del dominio.",
+                            "Google: Analytics e Gmail (Google Ireland Limited); Google Tag Manager, usato per caricare Analytics.",
+                            "WhatsApp (WhatsApp Ireland Limited), con il supporto di altre società del gruppo Meta, se lo usiamo per comunicare.",
+                            "Apple (Apple Distribution International Limited): archiviazione in iCloud delle copie di preventivi, ricevute e accordi e, separatamente, dei backup delle chat WhatsApp.",
+                            "Le piattaforme social che scegli per contattarmi.",
+                            "Consulenti fiscali o legali e autorità, quando serve per obblighi di legge o per tutelare un diritto."
+                        ]
+                    },
+                    {
+                        "text": "Le recensioni pubblicate sono visibili a chiunque visiti il sito. Non vendo i tuoi dati."
+                    }
+                ]
+            },
+            {
+                "id": "transfers",
+                "title": "9. Trasferimenti fuori dallo Spazio economico europeo",
+                "blocks": [
+                    {
+                        "text": "Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo, anche negli Stati Uniti. Le garanzie dipendono dal servizio:"
+                    },
+                    {
+                        "list": [
+                            "**Google Analytics e Google Tag Manager:** Google si basa sul Data Privacy Framework UE-USA, a cui aderisce Google LLC, e può usare clausole contrattuali standard dove non si applica un quadro che consenta il trasferimento.",
+                            "**Gmail:** Google dichiara di usare, a seconda del trasferimento, decisioni di adeguatezza (tra cui, per Google LLC e le controllate statunitensi coperte, il Data Privacy Framework) e, ove richiesto, clausole contrattuali standard.",
+                            "**Vercel:** Vercel Inc. è certificata nel Data Privacy Framework UE-USA. La sua informativa menziona inoltre, in termini generali, clausole contrattuali standard o altri meccanismi legali.",
+                            "**Cloudflare:** Cloudflare, Inc. è certificata nel Data Privacy Framework UE-USA. Il suo accordo sul trattamento dei dati prevede che, per i dati a cui si applica, i trasferimenti non coperti da quel quadro avvengano sulla base di clausole contrattuali standard.",
+                            "**WhatsApp:** l'informativa di WhatsApp per la Regione europea indica, a seconda del trasferimento, decisioni di adeguatezza, il Data Privacy Framework UE-USA per WhatsApp LLC e Meta Platforms, Inc., limitatamente ai servizi coperti dalle loro certificazioni, clausole contrattuali standard o, in alcuni casi, deroghe previste dalla legge.",
+                            "**iCloud (documenti archiviati e backup delle chat):** Apple indica che i dati personali che raccoglie sono in genere archiviati da Apple Inc. negli Stati Uniti e che i trasferimenti dei dati raccolti nello Spazio economico europeo sono regolati da clausole contrattuali standard."
+                        ]
+                    },
+                    {
+                        "text": "Puoi scrivermi per avere informazioni su queste garanzie e su come ottenerne copia, dove disponibile."
+                    }
+                ]
+            },
+            {
+                "id": "retention",
+                "title": "10. Per quanto tempo conservo i dati",
+                "blocks": [
+                    {
+                        "table": {
+                            "head": [
+                                "Dati",
+                                "Conservazione"
+                            ],
+                            "rows": [
+                                [
+                                    "Analytics, dati degli eventi",
+                                    "2 mesi"
+                                ],
+                                [
+                                    "Analytics, dati associati agli utenti",
+                                    "14 mesi; il periodo riparte a ogni nuova attività"
+                                ],
+                                [
+                                    "Cookie e scelta sul consenso",
+                                    "Le durate indicate al punto 4"
+                                ],
+                                [
+                                    "Richieste via email senza accordo",
+                                    "12 mesi dall'ultimo contatto, salvo necessità documentate"
+                                ],
+                                [
+                                    "Preventivi non accettati, comprese le copie archiviate",
+                                    "12 mesi dall'ultimo contatto, salvo necessità documentate"
+                                ],
+                                [
+                                    "Preventivi accettati, comprese le copie archiviate",
+                                    "10 anni, nei limiti degli obblighi applicabili e della tutela dei diritti"
+                                ],
+                                [
+                                    "Comunicazioni contrattuali via email",
+                                    "10 anni, nei limiti degli obblighi applicabili e della tutela dei diritti"
+                                ],
+                                [
+                                    "Copie degli accordi contrattuali",
+                                    "Per il tempo richiesto dagli obblighi applicabili e dalla tutela dei diritti"
+                                ],
+                                [
+                                    "Ricevute, comprese le copie, e altra documentazione fiscale e contabile",
+                                    "Per il tempo richiesto dalle norme fiscali e contabili applicabili"
+                                ],
+                                [
+                                    "Chat e messaggi ordinari su WhatsApp e social",
+                                    "Finché sono utili a gestire la comunicazione; poi li elimino manualmente"
+                                ],
+                                [
+                                    "Backup delle chat WhatsApp su iCloud",
+                                    "Backup settimanale; una chat eliminata può restare nell'ultimo backup finché un nuovo backup, completato con successo, non lo sostituisce"
+                                ],
+                                [
+                                    "Dati tecnici di hosting, DNS e inoltro",
+                                    "Secondo i criteri dei rispettivi fornitori (vedi sotto)"
+                                ],
+                                [
+                                    "Recensioni",
+                                    "Online fino alla richiesta di rimozione o a quando decido di toglierle"
+                                ]
+                            ]
+                        }
+                    },
+                    {
+                        "text": "I periodi durante i quali alcuni registri sono consultabili nei pannelli dei fornitori non rappresentano necessariamente i tempi di conservazione o cancellazione dei dati. Questi ultimi dipendono dalle politiche dei singoli fornitori e possono non essere specificati con una durata precisa."
+                    },
+                    {
+                        "text": "I report aggregati standard di Analytics non seguono le scadenze di 2 e 14 mesi. Controllo periodicamente la casella email, l'archivio in iCloud e le chat per applicare i criteri indicati. Eliminare una chat o un messaggio non cancella le copie dei documenti che conservo, né necessariamente quelle dell'altra persona o della piattaforma."
+                    }
+                ]
+            },
+            {
+                "id": "rights",
+                "title": "11. I tuoi diritti",
+                "blocks": [
+                    {
+                        "text": "Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione e la limitazione del trattamento. Per i dati che mi hai fornito, trattati con strumenti automatizzati in base al consenso o a un contratto, puoi chiedere anche la portabilità."
+                    },
+                    {
+                        "text": "**Diritto di opposizione: quando tratto i dati per un legittimo interesse, puoi opporti in qualsiasi momento per motivi legati alla tua situazione particolare.**"
+                    },
+                    {
+                        "text": "Scrivi all'indirizzo del punto 1. Se ho dubbi ragionevoli sulla tua identità posso chiederti informazioni per verificarla. Per i dati statistici, non collegati al tuo nome, può servirmi l'identificativo del cookie. Cerco i dati interessati e rispondo entro un mese; nei casi previsti dal GDPR il termine può essere prorogato di altri due mesi, e ti avviso entro il primo. Se la richiesta è fondata e non ci sono obblighi o esigenze di tutela che impongono di conservare i dati, li cancello o ne limito il trattamento. La cancellazione di una chat dal telefono non cancella subito le copie eventualmente presenti nel backup: vale quanto indicato al punto 6."
+                    },
+                    {
+                        "text": "Non prendo decisioni automatizzate che producano effetti su di te."
+                    }
+                ]
+            },
+            {
+                "id": "withdrawal",
+                "title": "12. Revoca del consenso e reclamo",
+                "blocks": [
+                    {
+                        "text": "Puoi revocare il consenso alle statistiche da \"Gestisci preferenze cookie\", in fondo a ogni pagina; per le recensioni, scrivendomi. La revoca non pregiudica la liceità dei trattamenti precedenti."
+                    },
+                    {
+                        "text": "Puoi presentare reclamo al Garante per la protezione dei dati personali (https://www.garanteprivacy.it) o all'autorità di controllo dello Stato UE in cui risiedi, lavori o ritieni sia avvenuta la violazione."
+                    }
+                ]
+            },
+            {
+                "id": "updates",
+                "title": "13. Aggiornamenti",
+                "blocks": [
+                    {
+                        "text": "Posso aggiornare questa informativa. La versione in vigore è quella pubblicata su questa pagina."
+                    }
+                ]
+            }
+        ]
     }
 }

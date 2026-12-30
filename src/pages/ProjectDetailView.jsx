@@ -13,6 +13,7 @@ import {
     siteConfig,
 } from "../config/site";
 import { getLocaleFromPathname, localizePath } from "../utils/locale";
+import { buildProjectStructuredData } from "../utils/projectStructuredData";
 
 function ProjectDetailView(){
     const { t } = useTranslation();
@@ -44,9 +45,11 @@ function ProjectDetailView(){
     const projectType = isProfessionalProject
         ? t("projectDetail.professionalType")
         : t("projectDetail.personalType");
-    const projectFocus = isProfessionalProject
-        ? t("projectDetail.professionalFocus")
-        : t("projectDetail.personalFocus");
+    const projectFocus = project.inReview
+        ? t("projectDetail.reviewFocus")
+        : isProfessionalProject
+            ? t("projectDetail.professionalFocus")
+            : t("projectDetail.personalFocus");
     const descriptionKey = project.descriptionKey || project.description;
     const overviewKey = project.overviewKey || project.accurateDescription;
     const projectDescription = descriptionKey ? t(descriptionKey) : "";
@@ -62,60 +65,23 @@ function ProjectDetailView(){
     const projectUrl = getAbsoluteSiteUrl(localizePath(projectPath, locale));
     const homeUrl = getAbsoluteSiteUrl(homePath);
     const projectImageUrl = getAbsoluteSiteUrl(projectSocialImage);
-    const projectStructuredData = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": `${projectUrl}#webpage`,
-                url: projectUrl,
-                name: t("projectDetail.seoTitle", {
-                    project: project.title,
-                    name: siteConfig.name,
-                }),
-                description: overview,
-                inLanguage: locale,
-                isPartOf: {
-                    "@id": `${siteUrl}#website`,
-                },
-            },
-            {
-                "@type": "CreativeWork",
-                "@id": `${projectUrl}#project`,
-                url: projectUrl,
-                name: project.title,
-                description: overview,
-                image: projectImageUrl,
-                inLanguage: locale,
-                mainEntityOfPage: {
-                    "@id": `${projectUrl}#webpage`,
-                },
-                creator: {
-                    "@type": "Person",
-                    "@id": `${siteUrl}#person`,
-                    name: siteConfig.name,
-                },
-                ...(project.url ? { sameAs: project.url } : {}),
-            },
-            {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: t("projectDetail.home"),
-                        item: homeUrl,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: project.title,
-                        item: projectUrl,
-                    },
-                ],
-            },
-        ],
-    };
+    const projectStructuredData = buildProjectStructuredData({
+        locale,
+        siteUrl,
+        homeUrl,
+        homeLabel: t("projectDetail.home"),
+        projectUrl,
+        pageTitle: t("projectDetail.seoTitle", {
+            project: project.title,
+            name: siteConfig.name,
+        }),
+        title: project.title,
+        description: projectDescription,
+        imageUrl: projectImageUrl,
+        liveUrl: project.inReview ? undefined : project.url,
+    });
+    const nextProject =
+        allProjects[(allProjects.indexOf(project) + 1) % allProjects.length];
 
     return(
         <>
@@ -188,7 +154,7 @@ function ProjectDetailView(){
                                 </div>
                                 <div className="pt-5 border-t border-border">
                                     <dt className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
-                                        {t("projectDetail.focus")}
+                                        {t(project.inReview ? "projectDetail.status" : "projectDetail.focus")}
                                     </dt>
                                     <dd className="mt-2 text-base font-bold text-heading">
                                         {projectFocus}
@@ -212,8 +178,8 @@ function ProjectDetailView(){
                         </figcaption>
                     </figure>
 
-                    <section data-reveal className="grid gap-10 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-                        <article>
+                    <section data-reveal className={`grid gap-10 pt-12 sm:pt-16 lg:gap-16 ${project.inReview ? "" : "lg:grid-cols-[minmax(0,1fr)_22rem]"}`}>
+                        <article className={project.inReview ? "max-w-3xl" : undefined}>
                             <p className="text-sm font-bold font-display text-primary">
                                 {t("projectDetail.overview")}
                             </p>
@@ -232,38 +198,57 @@ function ProjectDetailView(){
                             </div>
                         </article>
 
-                        <aside className="interactive-card h-fit border border-border bg-surface p-5 rounded-card sm:p-7 lg:sticky lg:top-8">
-                            <p className="text-sm font-bold font-display text-primary">
-                                {t("projectDetail.liveWebsite")}
-                            </p>
-                            <h2 className="mt-3 text-xl font-bold leading-snug font-display text-heading sm:text-2xl">
-                                {t("projectDetail.liveTitle")}
-                            </h2>
-                            <p className="mt-4 text-sm leading-6 font-body text-body">
-                                {t("projectDetail.liveDescription")}
-                            </p>
-
-                            {project.url ? (
-                                <a
-                                    href={project.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="mt-7 inline-flex w-full items-center justify-center rounded-button bg-primary px-6 py-4 text-sm font-bold font-display text-heading transition-transform hover:-translate-y-0.5"
-                                >
-                                    {t("projectDetail.visitWebsite")}
-                                    <span className="ml-2" aria-hidden="true">
-                                        <img className="h-5 w-5 brightness-0 invert" src={visitIcon} alt="" />
-                                    </span>
-                                </a>
-                            ) : (
-                                <p
-                                    className="px-6 py-4 text-sm font-bold text-center border mt-7 rounded-button border-border font-display text-body"
-                                >
-                                    {t("projectDetail.liveLinkSoon")}
+                        {/* No external link while the project is still being revised. */}
+                        {!project.inReview && (
+                            <aside className="interactive-card h-fit border border-border bg-surface p-5 rounded-card sm:p-7 lg:sticky lg:top-8">
+                                <p className="text-sm font-bold font-display text-primary">
+                                    {t("projectDetail.liveWebsite")}
                                 </p>
-                            )}
-                        </aside>
+                                <h2 className="mt-3 text-xl font-bold leading-snug font-display text-heading sm:text-2xl">
+                                    {t("projectDetail.liveTitle")}
+                                </h2>
+                                <p className="mt-4 text-sm leading-6 font-body text-body">
+                                    {t("projectDetail.liveDescription")}
+                                </p>
+
+                                {project.url ? (
+                                    <a
+                                        href={project.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="mt-7 inline-flex w-full items-center justify-center rounded-button bg-primary px-6 py-4 text-sm font-bold font-display text-heading transition-transform hover:-translate-y-0.5"
+                                    >
+                                        {t("projectDetail.visitWebsite")}
+                                        <span className="ml-2" aria-hidden="true">
+                                            <img className="h-5 w-5 brightness-0 invert" src={visitIcon} alt="" />
+                                        </span>
+                                    </a>
+                                ) : (
+                                    <p
+                                        className="px-6 py-4 text-sm font-bold text-center border mt-7 rounded-button border-border font-display text-body"
+                                    >
+                                        {t("projectDetail.liveLinkSoon")}
+                                    </p>
+                                )}
+                            </aside>
+                        )}
                     </section>
+
+                    <nav className="flex flex-col gap-4 pt-10 mt-12 text-sm font-bold border-t border-border font-body sm:flex-row sm:justify-between">
+                        <Link
+                            to={localizePath("/services", locale)}
+                            className="inline-flex items-center gap-2 transition-colors text-body hover:text-primary"
+                        >
+                            {t("projectDetail.seeServices")}
+                        </Link>
+                        <Link
+                            to={localizePath(`/project/${encodeURIComponent(nextProject.id)}`, locale)}
+                            className="inline-flex items-center gap-2 transition-colors text-body hover:text-primary"
+                        >
+                            {t("projectDetail.nextProject", { project: nextProject.title })}
+                            <span aria-hidden="true">→</span>
+                        </Link>
+                    </nav>
                 </div>
             </main>
 
