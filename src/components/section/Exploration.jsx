@@ -17,7 +17,7 @@ function Exploration(){
                     {t("exploration.subtitle")}
                 </p>
             </div>
-            <div className="flex items-stretch w-full max-w-6xl gap-5 px-5 py-5 mx-auto mt-8 overflow-x-auto overscroll-x-contain touch-pan-x sm:px-8 sm:mt-10 snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-stretch w-full max-w-6xl gap-5 px-5 py-5 mx-auto mt-8 overflow-x-auto overscroll-x-contain sm:px-8 sm:mt-10 snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden">
                 {personalProjects.map((project) => (
                     <div
                         key={project.id}

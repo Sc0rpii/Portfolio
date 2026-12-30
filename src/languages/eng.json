@@ -143,6 +143,9 @@
     },
 
     "reviews":{
+        "rating": "Rated {{rating}} out of 5 stars",
+        "previous": "Previous review",
+        "next": "Next review",
         "section": "Testimonials",
         "showMore": "View more",
         "showLess": "View Less",

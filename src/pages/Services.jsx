@@ -168,7 +168,7 @@ function Services(){
                                     {t("moreproject.description")}
                                 </p>
                                 <div
-                                className="flex flex-row gap-5 px-1 py-5 mt-3 overflow-x-auto overscroll-x-contain touch-pan-x sm:px-2 snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden"
+                                className="flex flex-row gap-5 px-1 py-5 mt-3 overflow-x-auto overscroll-x-contain sm:px-2 snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden"
                                 >
                                     {moreProjects.map((project) => (
                                         <div

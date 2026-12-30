@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom";
 import testimonialIcon from "../../assets/icon/TestimonialIcon.svg"
 import star from "../../assets/icon/star.svg"
 import { Link, useLocation } from "react-router-dom";
@@ -12,11 +13,50 @@ function CardReviews({description, vote, clientType, work, projectId}){
     const descriptionRef = useRef(null);
     const [isExpanded, setIsExpanded] = useState(false);
     const [hasOverflow, setHasOverflow] = useState(false);
+    // The line clamp returns only once the closing animation has finished.
+    const [isClamped, setIsClamped] = useState(true);
+    const animationRef = useRef(null);
+    const formattedRating = new Intl.NumberFormat(getLocaleFromPathname(pathname)).format(rating);
+
+    const toggle = () => {
+        const element = descriptionRef.current;
+        const from = element.getBoundingClientRect().height;
+        const expand = !isExpanded;
+
+        animationRef.current?.cancel();
+        flushSync(() => {
+            setIsExpanded(expand);
+            setIsClamped(false);
+        });
+
+        // Closed height is six lines at the current text size.
+        const to = expand
+            ? element.scrollHeight
+            : Math.min(element.scrollHeight, 6 * parseFloat(getComputedStyle(element).lineHeight));
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const animation = element.animate(
+            [{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }],
+            {
+                duration: reduceMotion ? 0 : 500,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                // Holds the closed height until the line clamp is back.
+                fill: expand ? "none" : "forwards",
+            }
+        );
+        animationRef.current = animation;
+        if (!expand) {
+            animation.onfinish = () => {
+                flushSync(() => setIsClamped(true));
+                animation.cancel();
+            };
+        }
+    };
 
     useEffect(() => {
         const element = descriptionRef.current;
 
-        if (!element || isExpanded) return;
+        if (!element || !isClamped) return;
 
         const checkOverflow = () => {
             setHasOverflow(element.scrollHeight > element.clientHeight + 1);
@@ -26,13 +66,25 @@ function CardReviews({description, vote, clientType, work, projectId}){
         const observer = new ResizeObserver(checkOverflow);
         observer.observe(element);
 
-        return () => observer.disconnect();
-    }, [description, isExpanded]);
+        // A late web font can change the line count without resizing the clamped box.
+        let active = true;
+        const { fonts } = document;
+        fonts?.ready.then(() => {
+            if (active) checkOverflow();
+        });
+        fonts?.addEventListener("loadingdone", checkOverflow);
+
+        return () => {
+            active = false;
+            observer.disconnect();
+            fonts?.removeEventListener("loadingdone", checkOverflow);
+        };
+    }, [description, isClamped]);
 
     return(
-    <article className={`testimonial-card flex basis-[88%] max-w-sm shrink-0 snap-start flex-col items-start gap-5 overflow-hidden border border-border p-5 rounded-card transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:basis-auto sm:gap-6 sm:p-8 ${isExpanded ? "max-h-250" : "min-h-107.5 max-h-107.5"}`}>
-        <img src={testimonialIcon} alt="Icon for reviews" />
-        <div className="flex flex-row gap-3 items-center" aria-label={`${rating} out of 5 stars`}>
+    <article className={`testimonial-card flex basis-[88%] max-w-sm shrink-0 snap-start flex-col items-start gap-5 overflow-hidden border border-border p-5 rounded-card sm:basis-auto sm:gap-6 sm:p-8 min-h-107.5 sm:min-h-110`}>
+        <img src={testimonialIcon} alt="" />
+        <div className="flex flex-row gap-3 items-center" role="img" aria-label={t("reviews.rating", { rating: formattedRating })}>
             {Array.from({ length: 5 }, (_, index) => {
                 const fill = Math.min(1, Math.max(0, rating - index));
                 return (
@@ -50,7 +102,7 @@ function CardReviews({description, vote, clientType, work, projectId}){
         <div className="relative w-full">
             <p
                 ref={descriptionRef}
-                className={`overflow-hidden text-base font-body text-body transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isExpanded ? "max-h-160" : "line-clamp-6 max-h-36"}`}
+                className={`overflow-hidden text-base font-body text-body ${isClamped ? "line-clamp-6" : ""}`}
             >
                 {t(description)}
             </p>
@@ -60,7 +112,7 @@ function CardReviews({description, vote, clientType, work, projectId}){
                 type="button"
                 className="font-body text-base font-bold text-accent transition-opacity hover:opacity-75"
                 aria-expanded={isExpanded}
-                onClick={() => setIsExpanded((expanded) => !expanded)}
+                onClick={toggle}
             >
                 {t(isExpanded ? "reviews.showLess" : "reviews.showMore")}
             </button>
@@ -71,7 +123,7 @@ function CardReviews({description, vote, clientType, work, projectId}){
                 {projectId ? (
                     <Link
                         to={localizePath(`/project/${projectId}`, getLocaleFromPathname(pathname))}
-                        className="transition-[color,text-shadow] duration-200 hover:text-primary hover:[text-shadow:0_0_14px_var(--color-primary)]"
+                        className="underline decoration-primary underline-offset-4 transition-[color,text-shadow] duration-200 hover:text-primary hover:[text-shadow:0_0_14px_var(--color-primary)]"
                     >
                         {t("reviews.project", { project: t(work) })}
                     </Link>

@@ -7,7 +7,7 @@ import Portfolio from "./components/section/Portfolio";
 import Exploration from "./components/section/Exploration";
 import Experience from "./components/section/Experience";
 import CardCertification from "./components/card/CardCertification";
-import CardReviews from "./components/card/CardReviews";
+import ReviewsCarousel from "./components/section/ReviewsCarousel";
 import Contact from "./components/section/Contact";
 import Footer from "./components/section/Footer";
 import Seo from "./components/seo/Seo";
@@ -18,7 +18,6 @@ import {
 } from "./config/site";
 
 import { certificationsData } from "./data/certificationsData";
-import { reviewsData } from "./data/reviewsData";
 import { useTranslation } from "react-i18next";
 import { getLocaleFromPathname, localizePath } from "./utils/locale";
 
@@ -201,19 +200,7 @@ function App() {
       <section id="reviews"
       className="relative w-full px-5 py-16 bg-surface sm:px-8 sm:py-20">
         <div className="w-full max-w-7xl mx-auto">
-        <h2 className="text-3xl font-bold font-display text-heading sm:text-4xl">
-          {t("reviews.section")}
-        </h2>
-        <div className="flex flex-row gap-5 px-2 py-5 overflow-x-auto overscroll-x-contain touch-pan-x snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden mt-3">
-          {reviewsData
-          .toReversed()
-          .map((reviews) => (
-            <CardReviews 
-              key={reviews.id}
-              {...reviews}
-            />
-          ))}
-        </div>
+        <ReviewsCarousel />
         </div>
         <div
             className="
